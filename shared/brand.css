@@ -1,0 +1,25 @@
+/* Identidade Emannuel Márdyan — tokens compartilhados por site e painel */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  --em-black: #030604;
+  --em-ink: #070d09;
+  --em-deep: #0c2014;
+  --em-forest: #102818;
+  --em-moss: #183f28;
+  --em-green: #12f01c;
+  --em-green-soft: #7dff86;
+  --em-green-dim: #00802a; /* verde do logotipo */
+  --em-logo: #00802a;
+  --em-white: #f4f7f4;
+  --em-mist: #b7c4ba;
+  --em-fog: #7d8c81;
+  --em-line: rgba(125, 255, 134, 0.14);
+  --em-glow: 0 0 24px rgba(18, 240, 28, 0.45), 0 0 80px rgba(18, 240, 28, 0.18);
+
+  --f-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

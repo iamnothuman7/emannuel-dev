@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Emannuel Márdyan — Sites, Sistemas e Comunicação</title>
+  <meta name="description" content="Emannuel Márdyan, engenheiro de software e comunicador na Serra da Ibiapaba. Sites, sistemas sob medida, agentes de IA e comunicação. Visão. Execução. Resultado.">
+  <meta name="theme-color" content="#030604">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Emannuel Márdyan — Dev & Comunicação">
+  <meta property="og:description" content="Sites, sistemas sob medida, agentes de IA e comunicação. Tecnologia que funciona pra todo mundo.">
+  <meta property="og:url" content="https://emannuel.tech/">
+  <meta property="og:image" content="https://emannuel.tech/shared/logo.svg">
+  <link rel="canonical" href="https://emannuel.tech/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/shared/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/shared/brand.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <!-- Ícones (Lucide) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+      <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+      <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
+      <symbol id="i-em" viewBox="0 0 122 80"><g fill="#00862c"><rect x="0" y="0" width="13" height="80"/><rect x="0" y="0" width="38" height="13"/><rect x="0" y="33.5" width="29" height="13"/><rect x="0" y="67" width="38" height="13"/><polygon points="56,68 65,74 88,48 81,41"/></g><g fill="#f4f7f4"><polygon points="33,20 46,20 70,50 63,60 33,34"/><polygon points="63,60 70,50 100,4 122,0 122,80 109,80 109,28 73,64"/></g></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar" id="topo">
+    <a class="brand" href="#inicio" aria-label="Emannuel Márdyan — início">
+      <svg class="brand__mark" aria-hidden="true"><use href="#i-em"/></svg>
+      <span class="brand__name">Emannuel<span>.dev</span></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <ul class="nav__list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#processo">Processo</a></li>
+      </ul>
+      <a class="btn btn--small" href="#monte">Monte seu projeto</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <div class="menu__inner">
+      <button class="menu-close" type="button" aria-label="Fechar menu">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <nav aria-label="Menu">
+        <ul class="menu__list">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#processo">Processo</a></li>
+          <li><a href="#monte">Monte seu projeto</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <p class="menu__foot">Visão. Execução. <b>Resultado.</b></p>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__spot" aria-hidden="true"></div>
+      <div class="hero__inner">
+        <p class="clock" aria-live="off">
+          <svg class="ic clock__icon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <span>Tianguá, CE</span><span class="clock__sep" aria-hidden="true"></span><time class="clock__time">--:--</time>
+        </p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line">Emannuel</span>
+          <span class="hero__line hero__line--outline">Márdyan</span>
+        </h1>
+        <p class="hero__role">Engenharia de software <span>&amp;</span> comunicação</p>
+        <p class="hero__lead">Sites, sistemas sob medida e agentes de IA para quem quer <strong>tecnologia que funciona pra todo mundo</strong>.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#monte">Monte seu projeto <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
+        </div>
+      </div>
+      <div class="hero__words" aria-hidden="true">
+        <span>Visão.</span><span>Execução.</span><span class="is-green">Resultado.</span>
+      </div>
+    </section>
+
+    <!-- LETREIRO -->
+    <div class="band"><div class="marquee" aria-label="Manifesto">
+      <div class="marquee__track">
+        <ul class="marquee__group">
+          <li>Autenticidade não se copia</li><li class="dot" aria-hidden="true"></li>
+          <li>Visão. Execução. Resultado.</li><li class="dot" aria-hidden="true"></li>
+          <li>Tecnologia que funciona pra todo mundo</li><li class="dot" aria-hidden="true"></li>
+          <li>Comece. Depois, evolua.</li><li class="dot" aria-hidden="true"></li>
+        </ul>
+        <ul class="marquee__group" aria-hidden="true">
+          <li>Autenticidade não se copia</li><li class="dot"></li>
+          <li>Visão. Execução. Resultado.</li><li class="dot"></li>
+          <li>Tecnologia que funciona pra todo mundo</li><li class="dot"></li>
+          <li>Comece. Depois, evolua.</li><li class="dot"></li>
+        </ul>
+      </div>
+    </div></div>
+
+    <!-- SOBRE -->
+    <section class="section about" id="sobre" aria-labelledby="sobre-title">
+      <div class="about__photo reveal">
+        <div class="photo" data-photo>
+          <img src="assets/emannuel.jpg" alt="Emannuel Márdyan" width="800" height="1000" loading="lazy" decoding="async">
+          <div class="photo__fallback" aria-hidden="true">
+            <svg class="photo__mark"><use href="#i-em"/></svg>
+            <span>Digital creator</span>
+          </div>
+        </div>
+        <p class="about__badge"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Serra da Ibiapaba</p>
+      </div>
+      <div class="about__text">
+        <p class="eyebrow reveal">Quem sou eu?</p>
+        <h2 class="title reveal" id="sobre-title">Código de dia. Ideias até <span class="green">23:47</span>.</h2>
+        <p class="lead reveal">Sou o Emannuel: engenheiro de software e comunicador. Uno o rigor técnico de quem constrói sistemas com o olhar de quem sabe contar uma história — porque produto bom precisa funcionar e também precisa ser entendido.</p>
+        <div class="term reveal" role="group" aria-label="Terminal com apresentação">
+          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>~/emannuel</span></div>
+          <pre class="term__body" data-term><code>$ whoami
+emannuel márdyan — eng. de software &amp; comunicação
+$ cat foco.txt
+sites · sistemas sob medida · agentes de ia · comunicação
+$ uptime
+da serra da ibiapaba para qualquer lugar
+$ ./principio
+autenticidade não se copia.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="section services" id="servicos" aria-labelledby="servicos-title">
+      <header class="section__head">
+        <p class="eyebrow reveal">O que eu construo</p>
+        <h2 class="title reveal" id="servicos-title">Do primeiro pixel <span class="green">ao último deploy.</span></h2>
+      </header>
+      <ul class="cards">
+        <li class="card reveal">
+          <svg class="card__icon" aria-hidden="true"><use href="#i-globe"/></svg>
+          <h3>Sites</h3>
+          <p>Sites rápidos, bonitos e pensados primeiro para o celular. Presença que transmite quem você é — e converte.</p>
+          <ul class="card__tags"><li>Institucional</li><li>Landing page</li><li>Portfólio</li></ul>
+        </li>
+        <li class="card reveal">
+          <svg class="card__icon" aria-hidden="true"><use href="#i-dashboard"/></svg>
+          <h3>Sistemas sob medida</h3>
+          <p>Gestão, reservas, financeiro, painéis. Software do jeito que o seu negócio funciona, não o contrário.</p>
+          <ul class="card__tags"><li>Web apps</li><li>Painéis</li><li>Integrações</li></ul>
+        </li>
+        <li class="card reveal">
+          <svg class="card__icon" aria-hidden="true"><use href="#i-bot"/></svg>
+          <h3>Agentes de IA</h3>
+          <p>Escritórios de agentes que atendem, organizam e automatizam tarefas repetitivas — trabalhando enquanto você descansa.</p>
+          <ul class="card__tags"><li>Atendimento</li><li>Automação</li><li>WhatsApp</li></ul>
+        </li>
+        <li class="card reveal">
+          <svg class="card__icon" aria-hidden="true"><use href="#i-megaphone"/></svg>
+          <h3>Comunicação</h3>
+          <p>Estratégia, identidade e conteúdo que fazem a tecnologia ser vista, entendida e lembrada.</p>
+          <ul class="card__tags"><li>Identidade</li><li>Conteúdo</li><li>Estratégia</li></ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="section projects" id="projetos" aria-labelledby="projetos-title">
+      <header class="section__head">
+        <p class="eyebrow reveal">Projetos</p>
+        <h2 class="title reveal" id="projetos-title">Visão. Execução. <span class="green">Resultado.</span></h2>
+      </header>
+      <ul class="projects__list" data-projects></ul>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="section process" id="processo" aria-labelledby="processo-title">
+      <header class="section__head">
+        <p class="eyebrow reveal">Como trabalho</p>
+        <h2 class="title reveal" id="processo-title">Comece. <span class="green">Depois, evolua.</span></h2>
+      </header>
+      <ol class="steps" data-steps>
+        <li class="step reveal">
+          <svg class="step__icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <h3>Diagnóstico</h3>
+          <p>Entendo o seu negócio, o problema real e o que é sucesso para você.</p>
+        </li>
+        <li class="step reveal">
+          <svg class="step__icon" aria-hidden="true"><use href="#i-layers"/></svg>
+          <h3>Protótipo</h3>
+          <p>Você vê e toca a solução antes de ela existir. Ajustes custam pouco aqui.</p>
+        </li>
+        <li class="step reveal">
+          <svg class="step__icon" aria-hidden="true"><use href="#i-code"/></svg>
+          <h3>Construção</h3>
+          <p>Código limpo, entregas curtas e você acompanhando cada avanço.</p>
+        </li>
+        <li class="step reveal">
+          <svg class="step__icon" aria-hidden="true"><use href="#i-trending"/></svg>
+          <h3>Evolução</h3>
+          <p>No ar não é o fim. Medimos, melhoramos e crescemos juntos.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONFIGURADOR -->
+    <section class="section builder" id="monte" aria-labelledby="monte-title">
+      <header class="section__head">
+        <p class="eyebrow reveal">Monte seu projeto</p>
+        <h2 class="title reveal" id="monte-title">Em 30 segundos, <span class="green">sua ideia vira briefing.</span></h2>
+      </header>
+      <div class="builder__wrap">
+        <form class="builder__form" data-builder novalidate>
+          <fieldset class="field">
+            <legend>O que você precisa?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="tipo" value="um site" checked><span>Site</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="um sistema sob medida"><span>Sistema</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="um agente de IA / automação"><span>Agente de IA</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="um projeto de comunicação"><span>Comunicação</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Recursos desejados</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="rec" value="painel administrativo"><span>Painel admin</span></label>
+              <label class="chip"><input type="checkbox" name="rec" value="agendamento/reservas"><span>Agendamento</span></label>
+              <label class="chip"><input type="checkbox" name="rec" value="pagamentos online"><span>Pagamentos</span></label>
+              <label class="chip"><input type="checkbox" name="rec" value="integração com WhatsApp"><span>WhatsApp</span></label>
+              <label class="chip"><input type="checkbox" name="rec" value="área do cliente"><span>Área do cliente</span></label>
+              <label class="chip"><input type="checkbox" name="rec" value="relatórios"><span>Relatórios</span></label>
+              <label class="chip"><input type="checkbox" name="rec" value="automação com IA"><span>IA</span></label>
+              <label class="chip"><input type="checkbox" name="rec" value="identidade visual"><span>Identidade visual</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Prazo</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="prazo" value="pra ontem"><span>Pra ontem</span></label>
+              <label class="chip"><input type="radio" name="prazo" value="até 30 dias" checked><span>Até 30 dias</span></label>
+              <label class="chip"><input type="radio" name="prazo" value="de 1 a 3 meses"><span>1 a 3 meses</span></label>
+              <label class="chip"><input type="radio" name="prazo" value="sem pressa"><span>Sem pressa</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label class="field__label" for="b-nome">Seu nome</label>
+            <input class="input" id="b-nome" name="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?">
+          </div>
+          <div class="field">
+            <label class="field__label" for="b-det">Conte em uma frase</label>
+            <textarea class="input" id="b-det" name="det" rows="3" placeholder="Ex.: quero organizar as reservas da minha pousada"></textarea>
+          </div>
+        </form>
+        <aside class="builder__preview" aria-labelledby="preview-title">
+          <p class="preview__head" id="preview-title"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg> Prévia da mensagem</p>
+          <div class="bubble" data-preview aria-live="polite"></div>
+          <a class="btn btn--block" data-send href="https://wa.me/5588992745456" target="_blank" rel="noopener">
+            Enviar no WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTATO / RODAPÉ -->
+  <footer class="footer" id="contato" aria-labelledby="contato-title">
+    <h2 class="footer__title" id="contato-title"><span>Bora</span> <span class="green">construir?</span></h2>
+    <p class="footer__lead">Uma conversa rápida já resolve metade do caminho.</p>
+    <div class="footer__links">
+      <a class="btn" href="https://wa.me/5588992745456" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg> WhatsApp</a>
+      <a class="btn btn--ghost" href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg> @emannuel.dev</a>
+    </div>
+    <div class="footer__base">
+      <svg class="footer__mark" aria-hidden="true"><use href="#i-em"/></svg>
+      <p>© <span data-year>2026</span> Emannuel Márdyan · Tianguá, CE</p>
+      <a class="totop" href="#inicio" aria-label="Voltar ao topo"><svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* Timbrado A4 — Emannuel Márdyan. Mesma marcação na tela (prévia) e na impressão (PDF). */
+.folha {
+  --papel: #ffffff; --tinta: #0c1510; --cinza: #5d6b62; --linha: #dfe7e1; --verde: #00802a; --verde-escuro: #0b2414;
+  position: relative; width: 210mm; min-height: 297mm; margin: 0 auto; background: var(--papel); color: var(--tinta);
+  font: 400 10.5pt/1.6 var(--f-body); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden;
+}
+.folha * { box-sizing: border-box; }
+
+/* cabeçalho */
+.timbre-topo {
+  position: absolute; top: 0; left: 0; right: 0; height: 34mm; padding: 11mm 24mm 0 18mm;
+  display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 8mm; background: var(--papel); z-index: 2;
+}
+.timbre-id { display: flex; align-items: center; gap: 4.5mm; }
+.timbre-logo { width: 15mm; height: auto; flex: none; }
+.timbre-nome { font: 400 17pt/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase; color: var(--tinta); }
+.timbre-titulo { margin-top: 1.4mm; font: 600 7.5pt/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); }
+.timbre-doc { text-align: right; }
+.timbre-tipo { display: inline-block; padding: 1.2mm 3mm; border-radius: 99px; background: var(--verde-escuro); color: #7dff86; font: 700 7pt/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; }
+.timbre-num { margin-top: 2mm; font: 600 8.5pt/1.2 var(--f-mono); color: var(--tinta); }
+.timbre-num span { color: var(--cinza); font-weight: 400; margin-left: 2mm; }
+.timbre-linha { grid-column: 1 / -1; height: .35mm; background: var(--linha); position: relative; margin-top: 1mm; }
+.timbre-linha span { position: absolute; left: 0; top: -.5mm; width: 32mm; height: 1.35mm; background: var(--verde); border-radius: 2mm; }
+
+/* faixa lateral e marca d'água */
+.timbre-faixa {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 9mm; background: var(--verde-escuro); z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  writing-mode: vertical-rl; font: 700 6.5pt/1 var(--f-mono); letter-spacing: .5em; text-transform: uppercase; color: #7dff86;
+}
+.timbre-faixa::before { content: ""; position: absolute; top: 0; left: 0; width: .8mm; height: 34mm; background: var(--verde); }
+.timbre-marca { position: absolute; right: 20mm; bottom: 30mm; width: 90mm; opacity: .035; pointer-events: none; z-index: 0; }
+.timbre-marca svg { width: 100%; height: auto; }
+
+/* rodapé */
+.timbre-base {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 16mm; padding: 0 24mm 7mm 18mm; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; background: var(--papel);
+  font: 500 7.5pt/1.4 var(--f-mono); color: var(--cinza);
+}
+.timbre-base::before { content: ""; position: absolute; left: 18mm; right: 24mm; top: 3mm; height: .3mm; background: var(--linha); }
+.timbre-contatos i { font-style: normal; color: var(--verde); margin: 0 2mm; }
+.timbre-local { white-space: nowrap; text-transform: uppercase; letter-spacing: .1em; }
+
+/* moldura de conteúdo (thead/tfoot se repetem a cada página na impressão) */
+.folha__moldura { width: 100%; border-collapse: collapse; position: relative; z-index: 1; }
+.folha__moldura > thead > tr > td, .folha__moldura > tfoot > tr > td, .folha__moldura > tbody > tr > td { padding: 0; }
+.folha__espaco-topo { height: 42mm; }
+.folha__espaco-base { height: 24mm; }
+.folha__corpo { padding: 0 26mm 0 18mm; }
+
+/* tipografia do documento */
+.prop-rotulo { font: 700 7.5pt/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--verde); }
+.prop-capa { padding-bottom: 7mm; margin-bottom: 7mm; border-bottom: .3mm solid var(--linha); break-inside: avoid; }
+.prop-cliente { margin: 2.5mm 0 1mm; font: 400 30pt/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; color: var(--tinta); }
+.prop-projeto { font-size: 13pt; font-weight: 600; color: var(--cinza); }
+.prop-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 6mm 0 0; }
+.prop-meta div { padding: 3mm 3.5mm; border-radius: 2.5mm; background: #f2f7f3; border: .3mm solid #e3ece5; }
+.prop-meta dt { font: 600 6.5pt/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); }
+.prop-meta dd { margin: 1.6mm 0 0; font-weight: 800; font-size: 10pt; }
+.prop-meta div:last-child { background: var(--verde-escuro); border-color: var(--verde-escuro); }
+.prop-meta div:last-child dt { color: #7dff86; } .prop-meta div:last-child dd { color: #fff; }
+
+.doc-secao { margin-bottom: 7mm; }
+.doc-secao h2 { display: flex; align-items: center; gap: 3mm; margin: 0 0 3mm; font: 400 13pt/1 var(--f-display); text-transform: uppercase; letter-spacing: .05em; color: var(--tinta); break-after: avoid; }
+.doc-secao h2::before { content: ""; width: 5mm; height: 1.2mm; border-radius: 1mm; background: var(--verde); }
+.doc-texto p { margin: 0 0 2.6mm; }
+.doc-texto ul, .doc-texto ol { margin: 0 0 3mm; padding-left: 6mm; }
+.doc-texto li { margin-bottom: 1.4mm; }
+.doc-texto ul li::marker { color: var(--verde); }
+.doc-texto h3 { margin: 6mm 0 2.5mm; font: 800 10.5pt/1.3 var(--f-body); text-transform: uppercase; letter-spacing: .04em; color: var(--tinta); break-after: avoid; }
+.doc-texto h4 { margin: 4mm 0 2mm; font-weight: 800; break-after: avoid; }
+.doc-texto strong { font-weight: 800; }
+.doc-texto--contrato { text-align: justify; hyphens: auto; }
+.doc-texto--contrato h3 { padding-top: 2mm; border-top: .3mm solid var(--linha); }
+.doc-texto--contrato h3:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+
+.doc-itens { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.doc-itens th { text-align: left; font: 600 6.8pt/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cinza); padding: 0 2mm 2.5mm; border-bottom: .5mm solid var(--tinta); }
+.doc-itens td { padding: 3mm 2mm; border-bottom: .3mm solid var(--linha); vertical-align: top; }
+.doc-itens tr { break-inside: avoid; }
+.doc-itens small { display: block; color: var(--cinza); font-size: 8.5pt; margin-top: .8mm; }
+.doc-itens .col-n { width: 9mm; font-family: var(--f-mono); color: var(--verde); }
+.doc-itens .col-q { width: 12mm; text-align: center; }
+.doc-itens .col-v { width: 27mm; text-align: right; white-space: nowrap; }
+.doc-total { margin: 4mm 0 0 auto; width: 78mm; break-inside: avoid; }
+.doc-total p { display: flex; justify-content: space-between; padding: 1.2mm 2mm; font-size: 9.5pt; color: var(--cinza); }
+.doc-total__final { margin-top: 2mm; padding: 4mm !important; border-radius: 2.5mm; background: var(--verde-escuro); color: #fff !important; align-items: baseline; }
+.doc-total__final span { font: 700 7.5pt var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: #7dff86; }
+.doc-total__final strong { font: 400 18pt/1 var(--f-display); letter-spacing: .02em; }
+.doc-total__extenso { justify-content: flex-end !important; font-size: 8pt !important; font-style: italic; }
+
+.doc-aceite, .doc-assinaturas { display: grid; grid-template-columns: 1fr 1fr; gap: 14mm 12mm; margin-top: 16mm; break-inside: avoid; }
+.doc-assinaturas--uma { grid-template-columns: 1fr; width: 90mm; margin-left: auto; margin-right: auto; }
+.assinatura { display: grid; gap: 1mm; text-align: center; }
+.assinatura__linha { display: block; height: .35mm; background: var(--tinta); margin-bottom: 2mm; }
+.assinatura strong { font-size: 9.5pt; }
+.assinatura small { font: 500 7.5pt/1.3 var(--f-mono); color: var(--cinza); letter-spacing: .04em; }
+.assinatura--testemunha .assinatura__linha { background: var(--cinza); }
+
+.ct-capa { margin-bottom: 8mm; padding-bottom: 6mm; border-bottom: .3mm solid var(--linha); }
+.ct-titulo { margin: 2.5mm 0 1.5mm; font: 400 22pt/1.05 var(--f-display); text-transform: uppercase; letter-spacing: .01em; }
+.ct-num { font: 600 9pt var(--f-mono); color: var(--cinza); }
+
+.rec { padding-top: 6mm; }
+.rec-valor { margin: 4mm 0 1mm; font: 400 44pt/1 var(--f-display); color: var(--tinta); }
+.rec-extenso { font-style: italic; color: var(--cinza); }
+.rec-texto { margin: 12mm 0 8mm; padding: 7mm 8mm; border-radius: 3mm; background: #f2f7f3; border-left: 1.4mm solid var(--verde); font-size: 11.5pt; line-height: 1.75; }
+.rec-texto p { margin: 0 0 3mm; }
+.rec-data { text-align: right; font-weight: 600; }
+
+/* prévia de configurações (somente cabeçalho, reduzida) */
+.folha--mini { min-height: 0; height: 44mm; box-shadow: none; zoom: .55; }
+.folha--mini .timbre-base, .folha--mini .timbre-marca, .folha--mini .folha__moldura { display: none; }
+@media (min-width: 600px) { .folha--mini { zoom: .7; } }
+.previa-timbre { overflow-x: auto; }
+
+/* ------------------------------------------------------------ impressão */
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff !important; color: #000; overflow: visible !important; min-height: 0; }
+  body > :not(#previa) { display: none !important; }
+  .previa { position: static !important; overflow: visible !important; background: #fff !important; inset: auto; }
+  .previa__barra { display: none !important; }
+  .previa__palco { padding: 0 !important; overflow: visible !important; }
+  .folha { width: 210mm; min-height: 0; margin: 0; box-shadow: none; overflow: visible; }
+  .timbre-topo, .timbre-base, .timbre-faixa, .timbre-marca { position: fixed; }
+  .timbre-topo { top: 0; } .timbre-base { bottom: 0; }
+  .timbre-faixa { top: 0; bottom: 0; height: 297mm; }
+}
