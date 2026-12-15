@@ -62,7 +62,7 @@
     const btn = ev.submitter || $('#form-login button');
     btn.disabled = true; $('#login-erro').textContent = '';
     try {
-      await api('entrar', { method: 'POST', body: { senha: ev.target.senha.value }, semRedirecionar: true });
+      await api('entrar', { method: 'POST', body: { usuario: ev.target.usuario.value, senha: ev.target.senha.value }, semRedirecionar: true });
       ev.target.senha.value = '';
       entrarNoApp();
     } catch (e) { $('#login-erro').textContent = e.message; }
@@ -1037,7 +1037,7 @@ Esta proposta reúne o que entendi do seu momento e o caminho que sugiro para ch
 
           <form class="bloco" id="form-senha">
             <h3 class="bloco__titulo">Senha de acesso</h3>
-            <input type="text" name="username" value="emannuel" autocomplete="username" hidden>
+            <input type="text" name="username" value="emannuel.dev" autocomplete="username" hidden>
             ${campo('Senha atual', `<input type="password" name="atual" autocomplete="current-password" required>`)}
             ${campo('Nova senha (mín. 10 caracteres)', `<input type="password" name="nova" autocomplete="new-password" minlength="10" required>`)}
             <button class="btn btn--claro" type="submit">Trocar senha</button>

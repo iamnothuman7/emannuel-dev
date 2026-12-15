@@ -19,7 +19,10 @@
       <img src="/shared/logo.svg" alt="" class="login__logo" width="72" height="47">
       <h1 class="login__titulo">Central<br><span>Emannuel</span></h1>
       <p class="login__sub" id="login-msg">Gestão, financeiro e documentos.</p>
-      <input type="text" name="username" value="emannuel" autocomplete="username" hidden>
+      <label class="campo">
+        <span>Usuário</span>
+        <input type="text" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required value="emannuel.dev">
+      </label>
       <label class="campo">
         <span>Senha</span>
         <input type="password" name="senha" autocomplete="current-password" required minlength="1">

@@ -345,8 +345,8 @@ async function api(req, res, url) {
   }
   if (rota[0] === 'entrar' && metodo === 'POST') {
     if (!auth.podeTentar(ip)) return erro(res, 429, 'Muitas tentativas. Aguarde alguns minutos.');
-    const { senha } = await lerCorpo(req, 4096);
-    if (!auth.conferirSenha(senha)) { auth.registrarFalha(ip); return erro(res, 401, 'Senha incorreta.'); }
+    const { usuario, senha } = await lerCorpo(req, 4096);
+    if (!auth.conferirSenha(senha, String(usuario || ''))) { auth.registrarFalha(ip); return erro(res, 401, 'Usuário ou senha incorretos.'); }
     auth.limparFalhas(ip);
     const s = auth.criarSessao();
     res.setHeader('Set-Cookie', `${COOKIE}=${s.token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${s.maxAge}${ehHttps(req) ? '; Secure' : ''}`);
