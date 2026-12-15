@@ -333,7 +333,10 @@ async function api(req, res, url) {
   const rota = url.pathname.replace(/^\/api\/?/, '').split('/').filter(Boolean);
   const metodo = req.method;
   const cookies = lerCookies(req);
-  const ip = req.socket.remoteAddress || '?';
+  // Atrás do nginx local, o IP real vem em X-Real-IP (só confiado quando a conexão é do próprio servidor).
+  const remoto = req.socket.remoteAddress || '?';
+  const local = remoto === '127.0.0.1' || remoto === '::1' || remoto === '::ffff:127.0.0.1';
+  const ip = local && req.headers['x-real-ip'] ? String(req.headers['x-real-ip']) : remoto;
 
   if (metodo !== 'GET' && req.headers['x-painel'] !== '1') return erro(res, 403, 'Requisição recusada.');
 
