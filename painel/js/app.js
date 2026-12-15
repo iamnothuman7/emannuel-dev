@@ -48,10 +48,22 @@
     if (st.logado) entrarNoApp(); else mostrarLogin(st.acessoDefinido);
   }
 
+  const lerConvite = () => (location.hash.match(/convite=([\w-]{20,})/) || [])[1] || '';
+
   function mostrarLogin(definido = true) {
     $('#app').hidden = true;
     $('#tela-login').hidden = false;
-    if (!definido) {
+    const convite = lerConvite();
+    const f = $('#form-login');
+    f.dataset.convite = convite;
+    $('#campo-confirmar').hidden = !convite;
+    f.confirmar.required = !!convite;
+    f.senha.autocomplete = convite ? 'new-password' : 'current-password';
+    f.senha.minLength = convite ? 10 : 1;
+    $('button[type=submit]', f).textContent = convite ? 'Criar acesso' : 'Entrar';
+    if (convite) {
+      $('#login-msg').textContent = 'Crie sua senha (mínimo de 10 caracteres). Este link funciona uma única vez.';
+    } else if (!definido) {
       $('#login-msg').innerHTML = 'Primeiro acesso: defina a senha no terminal com <code>npm run acesso</code> e recarregue a página.';
     }
     setTimeout(() => $('#form-login input[name=senha]').focus(), 50);
@@ -62,8 +74,17 @@
     const btn = ev.submitter || $('#form-login button');
     btn.disabled = true; $('#login-erro').textContent = '';
     try {
-      await api('entrar', { method: 'POST', body: { usuario: ev.target.usuario.value, senha: ev.target.senha.value }, semRedirecionar: true });
-      ev.target.senha.value = '';
+      const f = ev.target; const convite = f.dataset.convite;
+      if (convite) {
+        if (f.senha.value !== f.confirmar.value) throw new Error('As senhas não conferem.');
+        await api('convite', { method: 'POST', body: { codigo: convite, usuario: f.usuario.value, senha: f.senha.value }, semRedirecionar: true });
+        f.dataset.convite = ''; f.confirmar.value = '';
+        history.replaceState(null, '', location.pathname + '#/inicio');
+        aviso('Acesso criado. Bem-vindo à Central.');
+      } else {
+        await api('entrar', { method: 'POST', body: { usuario: f.usuario.value, senha: f.senha.value }, semRedirecionar: true });
+      }
+      f.senha.value = '';
       entrarNoApp();
     } catch (e) { $('#login-erro').textContent = e.message; }
     btn.disabled = false;

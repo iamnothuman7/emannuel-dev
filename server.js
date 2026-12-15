@@ -343,6 +343,16 @@ async function api(req, res, url) {
   if (rota[0] === 'estado' && metodo === 'GET') {
     return json(res, 200, { acessoDefinido: auth.acessoDefinido(), logado: auth.sessaoValida(cookies[COOKIE]) });
   }
+  if (rota[0] === 'convite' && metodo === 'POST') {
+    if (!auth.podeTentar(ip)) return erro(res, 429, 'Muitas tentativas. Aguarde alguns minutos.');
+    const { codigo, usuario, senha } = await lerCorpo(req, 4096);
+    try { auth.usarConvite(String(codigo || ''), String(usuario || ''), senha); }
+    catch (e) { auth.registrarFalha(ip); return erro(res, 400, e.message); }
+    auth.limparFalhas(ip);
+    const s = auth.criarSessao();
+    res.setHeader('Set-Cookie', `${COOKIE}=${s.token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${s.maxAge}${ehHttps(req) ? '; Secure' : ''}`);
+    return json(res, 200, { ok: true });
+  }
   if (rota[0] === 'entrar' && metodo === 'POST') {
     if (!auth.podeTentar(ip)) return erro(res, 429, 'Muitas tentativas. Aguarde alguns minutos.');
     const { usuario, senha } = await lerCorpo(req, 4096);
