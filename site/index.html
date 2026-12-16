@@ -9,12 +9,17 @@
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Emannuel Márdyan — Dev & Comunicação">
+  <meta property="og:title" content="Emannuel Márdyan — Sites, sistemas e comunicação">
   <meta property="og:description" content="Sites, sistemas de gestão e automações para empresas. Engenharia de software e comunicação.">
   <meta property="og:url" content="https://emannuel.tech/">
-  <meta property="og:image" content="https://emannuel.tech/shared/logo.svg">
+  <meta property="og:image" content="https://emannuel.tech/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Emannuel Márdyan — sites, sistemas e comunicação">
   <link rel="canonical" href="https://emannuel.tech/">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="/assets/icone-180.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Emannuel Márdyan", "jobTitle": "Engenheiro de software e comunicador", "url": "https://emannuel.tech/", "image": "https://emannuel.tech/assets/og.png", "address": {"@type": "PostalAddress", "addressLocality": "Tianguá", "addressRegion": "CE", "addressCountry": "BR"}, "sameAs": ["https://instagram.com/emannuel.dev", "https://www.linkedin.com/in/emannuelmardyan7", "https://www.youtube.com/@emannuel.mardyan", "https://github.com/iamnothuman7"]}</script>
   <link rel="icon" type="image/svg+xml" href="/shared/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,7 +98,13 @@
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
-      <p class="menu__foot">Visão. Execução. <b>Resultado.</b></p>
+      <ul class="menu__redes" aria-label="Redes sociais">
+        <li><a class="cor-whatsapp" href="https://wa.me/5588992745456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></a></li>
+        <li><a class="cor-linkedin" href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+        <li><a class="cor-instagram" href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <li><a class="cor-youtube" href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener" aria-label="YouTube"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+        <li><a class="cor-github" href="https://github.com/iamnothuman7" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+      </ul>
     </div>
   </div>
 
@@ -113,15 +124,17 @@
             <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
           </div>
           <ul class="hero__redes" aria-label="Redes sociais">
-            <li><a href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener">YouTube</a></li>
-            <li><a href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+            <li><a href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+            <li><a href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a></li>
           </ul>
         </div>
 
         <div class="hero__art">
           <div class="orbitas" aria-hidden="true"><i></i><i></i><i></i></div>
-          <picture><source srcset="assets/emannuel.webp" type="image/webp"><img src="assets/emannuel.png" alt="Emannuel Márdyan" width="384" height="480" decoding="async" fetchpriority="high"></picture>
+          <figure class="colagem colagem--a" aria-hidden="true"><img src="assets/foto-trabalho.webp" alt="" width="768" height="960" decoding="async"></figure>
+          <figure class="colagem colagem--b" aria-hidden="true"><img src="assets/foto-mesa.webp" alt="" width="1000" height="793" decoding="async"></figure>
+          <picture><source srcset="assets/emannuel.webp" type="image/webp"><img src="assets/emannuel.png" alt="Emannuel Márdyan" width="800" height="1000" decoding="async" fetchpriority="high"></picture>
         </div>
       </div>
     </section>
@@ -153,6 +166,9 @@
       <div class="about__head">
         <p class="eyebrow reveal">Sobre</p>
         <h2 class="title reveal" id="sobre-title">Código e comunicação <span class="green">na mesma pessoa.</span></h2>
+        <figure class="about__foto reveal">
+          <img src="assets/foto-foco.webp" alt="Emannuel trabalhando no notebook" width="1000" height="1250" loading="lazy" decoding="async">
+        </figure>
       </div>
       <div class="about__text">
         <p class="lead reveal">Sou Emannuel Márdyan, engenheiro de software em Tianguá, no Ceará. Desenvolvo o site ou o sistema e também a comunicação que faz ele ser visto. Você fala direto comigo, do primeiro contato ao suporte.</p>
@@ -304,14 +320,40 @@
 
   <!-- CONTATO / RODAPÉ -->
   <footer class="footer" id="contato" aria-labelledby="contato-title">
-    <h2 class="footer__title" id="contato-title"><span>Bora</span> <span class="green">construir?</span></h2>
-    <p class="footer__lead">Me chama no WhatsApp e conta o que você precisa.</p>
-    <div class="footer__links">
-      <a class="btn" href="https://wa.me/5588992745456" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg> WhatsApp</a>
-      <a class="btn btn--ghost" href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg> @emannuel.dev</a>
-      <a class="btn btn--ghost" href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg> YouTube</a>
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
-    </div>
+    <h2 class="footer__title" id="contato-title"><span>Vamos</span> <span class="green">conversar?</span></h2>
+    <p class="footer__lead">Escolha o canal que preferir. Para orçamento, o WhatsApp é o mais rápido.</p>
+    <ul class="redes-cards" aria-label="Contato e redes sociais">
+      <li><a class="rede cor-whatsapp" href="https://wa.me/5588992745456" target="_blank" rel="noopener">
+        <svg class="ic rede__icone" aria-hidden="true"><use href="#i-message"/></svg>
+        <span class="rede__nome">WhatsApp</span>
+        <span class="rede__info">(88) 99274-5456</span>
+        <span class="rede__acao">Chamar agora <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+      <li><a class="rede cor-linkedin" href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener">
+        <svg class="ic rede__icone" aria-hidden="true"><use href="#i-linkedin"/></svg>
+        <span class="rede__nome">LinkedIn</span>
+        <span class="rede__info">emannuelmardyan7</span>
+        <span class="rede__acao">Conectar <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+      <li><a class="rede cor-instagram" href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener">
+        <svg class="ic rede__icone" aria-hidden="true"><use href="#i-instagram"/></svg>
+        <span class="rede__nome">Instagram</span>
+        <span class="rede__info">@emannuel.dev</span>
+        <span class="rede__acao">Seguir <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+      <li><a class="rede cor-youtube" href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener">
+        <svg class="ic rede__icone" aria-hidden="true"><use href="#i-youtube"/></svg>
+        <span class="rede__nome">YouTube</span>
+        <span class="rede__info">@emannuel.mardyan</span>
+        <span class="rede__acao">Ver canal <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+      <li><a class="rede cor-github" href="https://github.com/iamnothuman7" target="_blank" rel="noopener">
+        <svg class="ic rede__icone" aria-hidden="true"><use href="#i-github"/></svg>
+        <span class="rede__nome">GitHub</span>
+        <span class="rede__info">iamnothuman7</span>
+        <span class="rede__acao">Ver código <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+      </a></li>
+    </ul>
     <div class="footer__base">
       <svg class="footer__mark" aria-hidden="true"><use href="#i-em"/></svg>
       <p>© <span data-year>2026</span> Emannuel Márdyan · Tianguá, CE</p>
