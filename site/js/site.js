@@ -253,4 +253,26 @@
   /* ===== Ano ===== */
   const y = $("[data-year]");
   if (y) y.textContent = new Date().getFullYear();
+
+  /* Serviços: abre um por vez e leva o tipo escolhido para o orçamento */
+  const svBtns = [...document.querySelectorAll(".servico__btn")];
+  svBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const abrir = btn.getAttribute("aria-expanded") !== "true";
+      const desk = matchMedia("(min-width: 1024px)").matches;
+      if (!abrir && desk) return;
+      svBtns.forEach((b) => {
+        const on = b === btn && abrir;
+        b.setAttribute("aria-expanded", String(on));
+        document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (abrir && !desk) btn.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  });
+  document.querySelectorAll(".servico__cta[data-tipo]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const r = document.querySelector(`input[name="tipo"][value="${a.dataset.tipo}"]`);
+      if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+  });
 })();

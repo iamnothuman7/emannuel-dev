@@ -246,25 +246,42 @@ main, .footer, .band { position: relative; z-index: 1; }
 .section__lead { text-wrap: pretty; margin-top: 14px; max-width: 52ch; color: var(--em-mist); font-size: 17px; }
 
 /* ---------- Serviços ---------- */
-.cards { display: grid; gap: 14px; }
-.card {
-  position: relative; padding: 24px; border-radius: 22px; overflow: hidden;
-  border: 1px solid var(--em-line);
-  background: linear-gradient(160deg, rgba(15, 42, 23, .7), rgba(7, 13, 9, .9));
-  transition: transform .4s var(--ease-out), border-color .3s;
-  --gx: 50%; --gy: 0%;
+/* Serviços: lista que abre o detalhe (sanfona no celular, painel ao lado no desktop) */
+.servicos { display: grid; border-top: 1px solid var(--em-line); }
+.servico__btn {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center;
+  width: 100%; min-height: 76px; padding: 16px 4px; text-align: left; cursor: pointer;
+  background: none; border: 0; border-bottom: 1px solid var(--em-line); color: var(--em-white);
 }
-.card::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(260px circle at var(--gx) var(--gy), rgba(18, 240, 28, .18), transparent 70%);
+.servico__icone {
+  grid-row: 1 / span 2; width: 44px; height: 44px; padding: 10px; border-radius: 12px;
+  background: rgba(18, 240, 28, .1); color: var(--em-green); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transition: background .2s, color .2s;
 }
-.card:hover { border-color: rgba(18, 240, 28, .45); transform: translateY(-4px); }
-.card:hover::before { opacity: 1; }
-.card__icon { width: 44px; height: 44px; padding: 10px; border-radius: 12px; background: rgba(18, 240, 28, .12); color: var(--em-green); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.card h3 { text-wrap: balance; margin-top: 18px; font: 400 32px/1 var(--f-display); text-transform: uppercase; }
-.card p { margin-top: 10px; color: var(--em-mist); }
-.card__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.card__tags li { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--em-line); font: 500 15px/1 var(--f-mono); color: var(--em-green-soft); }
+.servico__nome { font: 400 clamp(26px, 7.4vw, 40px)/1 var(--f-display); text-transform: uppercase; transition: color .2s; }
+.servico__resumo { margin-top: 4px; font-size: 15px; color: var(--em-mist); }
+.servico__btn:hover .servico__nome, .servico__btn[aria-expanded="true"] .servico__nome { color: var(--em-green); }
+.servico__btn[aria-expanded="true"] .servico__icone { background: var(--em-green); color: var(--em-black); }
+.servico__painel { padding: 20px 0 28px; border-bottom: 1px solid var(--em-line); }
+.servico__painel[hidden] { display: none; }
+.servico__titulo { display: none; }
+.servico__texto { font-size: 17px; color: var(--em-mist); max-width: 60ch; }
+.servico__itens { display: grid; gap: 10px; margin-top: 18px; }
+.servico__itens li { display: flex; gap: 10px; align-items: flex-start; color: var(--em-white); }
+.servico__itens .ic { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--em-green); }
+.servico__exemplo {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr) 20px; gap: 14px; align-items: center;
+  margin-top: 22px; padding: 10px; border-radius: 16px; border: 1px solid var(--em-line);
+  background: rgba(10, 26, 15, .55); color: var(--em-white); text-decoration: none; transition: border-color .2s;
+}
+.servico__exemplo:hover, .servico__exemplo:focus-visible { border-color: var(--em-green); }
+.servico__exemplo img { width: 96px; height: 64px; object-fit: cover; object-position: top; border-radius: 10px; }
+.servico__exemplo span { display: grid; gap: 2px; min-width: 0; }
+.servico__exemplo small { font-size: 14px; color: var(--em-green-soft); }
+.servico__exemplo b { font-size: 16px; overflow-wrap: anywhere; }
+.servico__exemplo em { font-style: normal; font-size: 14px; color: var(--em-mist); line-height: 1.35; }
+.servico__exemplo .ic { width: 20px; height: 20px; color: var(--em-green); }
+.servico__cta { margin-top: 20px; width: 100%; }
 
 /* ---------- Projetos (um card com a cor de cada marca) ---------- */
 .projects__list { display: grid; gap: 18px; }
@@ -430,7 +447,6 @@ main, .footer, .band { position: relative; z-index: 1; }
   .hero__title { font-size: min(19vw, 200px); }
   .hero__lead { font-size: 19px; }
   .hero__art { max-width: 560px; }
-  .cards { grid-template-columns: 1fr 1fr; }
   .redes-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .redes-cards li:first-child { grid-column: 1 / -1; }
 }
@@ -468,7 +484,19 @@ main, .footer, .band { position: relative; z-index: 1; }
   .hero__art { max-width: 600px; margin: 0 0 0 auto; }
   .hero__cta { flex-wrap: nowrap; }
   .hero__cta .btn { flex: 0 0 auto; }
-  .cards { grid-template-columns: repeat(4, 1fr); }
+  .servicos { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(4, auto) 1fr; column-gap: 56px; border-top: 0; }
+  .servico__btn { grid-column: 1; min-height: 104px; padding: 22px 8px; }
+  .servico__btn:first-of-type { border-top: 1px solid var(--em-line); }
+  .servico__painel {
+    grid-column: 2; grid-row: 1 / span 5; align-self: start; padding: 36px; border: 1px solid var(--em-line); border-radius: 24px;
+    background: radial-gradient(120% 90% at 100% 0%, rgba(18, 240, 28, .1), transparent 60%), rgba(6, 14, 8, .82);
+  }
+  .servico__titulo { display: block; font: 400 clamp(40px, 4vw, 60px)/1 var(--f-display); text-transform: uppercase; margin-bottom: 14px; }
+  .servico__itens { grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .servico__exemplo { grid-template-columns: 180px minmax(0, 1fr) 20px; gap: 18px; padding: 12px; }
+  .servico__exemplo img { width: 180px; height: 112px; }
+  .servico__exemplo b { font-size: 18px; }
+  .servico__cta { width: auto; }
   .about { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 64px; }
   .about .title { font-size: clamp(48px, 5vw, 76px); }
   .about__foto { max-height: 680px; }
@@ -478,7 +506,6 @@ main, .footer, .band { position: relative; z-index: 1; }
   .rede__icone { grid-row: auto; margin-bottom: 10px; }
   .rede__info { font-size: 14px; }
   .repos { grid-template-columns: repeat(4, 1fr); }
-  .card { padding: 28px; min-height: 340px; }
   .steps { grid-template-columns: repeat(4, 1fr); padding-left: 0; padding-top: 34px; gap: 28px; }
   .steps::before, .steps::after { left: 0; right: 0; top: 7px; bottom: auto; width: auto; height: 2px; }
   .steps::after { transform-origin: left; transform: scaleX(var(--progress)); }

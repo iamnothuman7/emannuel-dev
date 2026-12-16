@@ -182,33 +182,74 @@
     <section class="section services" id="servicos" aria-labelledby="servicos-title">
       <header class="section__head">
         <h2 class="title reveal" id="servicos-title">Do site ao sistema, <span class="green">sob medida.</span></h2>
+        <p class="section__lead reveal">Escolha um serviço para ver o que está incluído e um projeto real feito nessa linha.</p>
       </header>
-      <ul class="cards">
-        <li class="card reveal">
-          <svg class="card__icon" aria-hidden="true"><use href="#i-globe"/></svg>
-          <h3>Sites</h3>
-          <p>Institucionais, landing pages e portfólios rápidos, feitos primeiro para o celular e prontos para o Google.</p>
-          <ul class="card__tags"><li>Institucional</li><li>Landing page</li><li>Portfólio</li></ul>
-        </li>
-        <li class="card reveal">
-          <svg class="card__icon" aria-hidden="true"><use href="#i-dashboard"/></svg>
-          <h3>Sistemas sob medida</h3>
-          <p>Reservas, financeiro, cadastros e painéis administrativos no formato da sua operação.</p>
-          <ul class="card__tags"><li>Web apps</li><li>Painéis</li><li>Integrações</li></ul>
-        </li>
-        <li class="card reveal">
-          <svg class="card__icon" aria-hidden="true"><use href="#i-bot"/></svg>
-          <h3>Automação e IA</h3>
-          <p>Atendimento no WhatsApp, respostas automáticas e rotinas repetitivas resolvidas sem trabalho manual.</p>
-          <ul class="card__tags"><li>Atendimento</li><li>Automação</li><li>WhatsApp</li></ul>
-        </li>
-        <li class="card reveal">
-          <svg class="card__icon" aria-hidden="true"><use href="#i-megaphone"/></svg>
-          <h3>Marketing e conteúdo</h3>
-          <p>Campanhas, captação de fotos e vídeos e design de marca para o seu negócio ser lembrado.</p>
-          <ul class="card__tags"><li>Campanhas</li><li>Foto e vídeo</li><li>Design de marca</li></ul>
-        </li>
-      </ul>
+      <div class="servicos reveal">
+        <button class="servico__btn" type="button" id="sv-sites-btn" aria-expanded="true" aria-controls="sv-sites">
+          <svg class="servico__icone" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span class="servico__nome">Sites</span>
+          <span class="servico__resumo">Para ser encontrado e passar confiança.</span>
+        </button>
+        <div class="servico__painel" id="sv-sites" role="region" aria-labelledby="sv-sites-btn">
+          <h3 class="servico__titulo">Sites</h3>
+          <p class="servico__texto">Site institucional, página de vendas ou portfólio com design próprio, rápido no celular e pronto para aparecer no Google.</p>
+          <ul class="servico__itens"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Layout feito primeiro para o celular</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Botão de WhatsApp e formulário de contato</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Otimizado para Google e para carregar rápido</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Domínio, hospedagem e HTTPS configurados</li></ul>
+          <a class="servico__exemplo" href="https://tiagoismar.com" target="_blank" rel="noopener">
+            <img src="assets/projetos/tiagoismar.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            <span><small>Exemplo no ar</small><b>tiagoismar.com</b><em>Site pessoal com galeria de 16 cidades</em></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="btn servico__cta" href="#monte" data-tipo="um site">Pedir orçamento de site<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <button class="servico__btn" type="button" id="sv-sistemas-btn" aria-expanded="false" aria-controls="sv-sistemas">
+          <svg class="servico__icone" aria-hidden="true"><use href="#i-dashboard"/></svg>
+          <span class="servico__nome">Sistemas sob medida</span>
+          <span class="servico__resumo">Para organizar a operação em um só lugar.</span>
+        </button>
+        <div class="servico__painel" id="sv-sistemas" role="region" aria-labelledby="sv-sistemas-btn" hidden>
+          <h3 class="servico__titulo">Sistemas sob medida</h3>
+          <p class="servico__texto">Reservas, financeiro, estoque, cadastros e painéis no formato da sua rotina, acessados pelo navegador do computador ou do celular.</p>
+          <ul class="servico__itens"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Login com níveis de acesso para a equipe</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Cadastros, relatórios e controle financeiro</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pagamentos online por Pix e cartão</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Backup e suporte depois da entrega</li></ul>
+          <a class="servico__exemplo" href="https://hotibi.com.br" target="_blank" rel="noopener">
+            <img src="assets/projetos/hotibi.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            <span><small>Exemplo no ar</small><b>hotibi.com.br</b><em>Sistema de gestão para pousadas e hotéis</em></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="btn servico__cta" href="#monte" data-tipo="um sistema sob medida">Pedir orçamento de sistema<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <button class="servico__btn" type="button" id="sv-automacao-btn" aria-expanded="false" aria-controls="sv-automacao">
+          <svg class="servico__icone" aria-hidden="true"><use href="#i-bot"/></svg>
+          <span class="servico__nome">Automação e IA</span>
+          <span class="servico__resumo">Para parar de repetir tarefa manual.</span>
+        </button>
+        <div class="servico__painel" id="sv-automacao" role="region" aria-labelledby="sv-automacao-btn" hidden>
+          <h3 class="servico__titulo">Automação e IA</h3>
+          <p class="servico__texto">Atendimento automático no WhatsApp, confirmações, lembretes e integrações entre ferramentas que hoje alguém faz na mão.</p>
+          <ul class="servico__itens"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Respostas automáticas no WhatsApp</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Confirmações e lembretes enviados sozinhos</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Integração entre planilhas, sistemas e pagamentos</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Assistente com IA treinado no seu negócio</li></ul>
+          <a class="servico__exemplo" href="https://equipemorcego.com" target="_blank" rel="noopener">
+            <img src="assets/projetos/equipemorcego.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            <span><small>Exemplo no ar</small><b>equipemorcego.com</b><em>Inscrições com pagamento e QR Code automáticos</em></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="btn servico__cta" href="#monte" data-tipo="uma automação com IA">Pedir orçamento de automação<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <button class="servico__btn" type="button" id="sv-marketing-btn" aria-expanded="false" aria-controls="sv-marketing">
+          <svg class="servico__icone" aria-hidden="true"><use href="#i-megaphone"/></svg>
+          <span class="servico__nome">Marketing e conteúdo</span>
+          <span class="servico__resumo">Para ser lembrado e vender mais.</span>
+        </button>
+        <div class="servico__painel" id="sv-marketing" role="region" aria-labelledby="sv-marketing-btn" hidden>
+          <h3 class="servico__titulo">Marketing e conteúdo</h3>
+          <p class="servico__texto">Campanhas, fotos, vídeos e identidade visual pensados junto com o site, para a comunicação e a tecnologia falarem a mesma língua.</p>
+          <ul class="servico__itens"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Identidade visual e materiais de marca</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Captação de fotos e vídeos</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Campanhas para redes sociais</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Páginas de campanha ligadas ao WhatsApp</li></ul>
+          <a class="servico__exemplo" href="https://luminamodapraia.com" target="_blank" rel="noopener">
+            <img src="assets/projetos/lumina.webp" alt="" width="640" height="400" loading="lazy" decoding="async">
+            <span><small>Exemplo no ar</small><b>luminamodapraia.com</b><em>Loja de moda praia com pedidos pelo WhatsApp</em></span>
+            <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="btn servico__cta" href="#monte" data-tipo="marketing e conteúdo">Pedir orçamento de marketing<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
     </section>
 
     <!-- PROJETOS -->
