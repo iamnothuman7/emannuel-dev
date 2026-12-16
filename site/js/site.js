@@ -83,27 +83,24 @@
   setInterval(tick, 15000);
   if (!reduced) setInterval(() => clockTime.classList.toggle("blink-off"), 1000);
 
-  /* ===== Spotlight do hero (mouse, toque e deriva suave) ===== */
-  const hero = $(".hero");
-  let pointerActive = false, idleTimer, heroVisible = true, t0 = performance.now();
-  function setSpot(x, y) {
-    hero.style.setProperty("--mx", `${x}px`);
-    hero.style.setProperty("--my", `${y}px`);
-  }
-  hero.addEventListener("pointermove", (e) => {
-    const r = hero.getBoundingClientRect();
-    setSpot(e.clientX - r.left, e.clientY - r.top);
+  /* ===== Malha única: brilho que segue o cursor/toque e acompanha a rolagem ===== */
+  const malha = $(".malha");
+  let pointerActive = false, idleTimer, t0 = performance.now(), malhaPendente = false;
+  const setSpot = (x, y) => { malha.style.setProperty("--mx", `${x}px`); malha.style.setProperty("--my", `${y}px`); };
+  const syncScroll = () => { malha.style.setProperty("--sy", String(Math.round(window.scrollY))); malhaPendente = false; };
+  window.addEventListener("scroll", () => { if (!malhaPendente) { malhaPendente = true; requestAnimationFrame(syncScroll); } }, { passive: true });
+  syncScroll();
+  window.addEventListener("pointermove", (e) => {
+    setSpot(e.clientX, e.clientY);
     pointerActive = true;
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => { pointerActive = false; }, 2500);
   }, { passive: true });
   if (!reduced) {
-    new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
     const drift = (now) => {
-      if (!pointerActive && heroVisible) {
+      if (!pointerActive && !document.hidden) {
         const t = (now - t0) / 1000;
-        const w = hero.clientWidth, h = hero.clientHeight;
-        setSpot(w * (0.5 + 0.32 * Math.sin(t * 0.45)), h * (0.45 + 0.22 * Math.sin(t * 0.7 + 1)));
+        setSpot(innerWidth * (0.5 + 0.34 * Math.sin(t * 0.4)), innerHeight * (0.45 + 0.25 * Math.sin(t * 0.63 + 1)));
       }
       requestAnimationFrame(drift);
     };

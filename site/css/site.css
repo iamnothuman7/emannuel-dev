@@ -97,37 +97,77 @@ ul, ol { padding: 0; list-style: none; }
 .menu__foot { margin-top: auto; color: var(--em-mist); font: 600 15px/1.4 var(--f-mono); }
 .menu__foot b { color: var(--em-green); }
 
-/* ---------- Hero ---------- */
+/* ---------- Malha única da página ---------- */
+/* Uma só grade para o site inteiro: rola junto com o conteúdo. A camada .malha
+   acende as linhas perto do cursor/da deriva e fica alinhada à grade pela rolagem. */
+html { background-color: var(--em-black); }
+body {
+  --passo: 44px;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--em-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--em-line) 1px, transparent 1px),
+    radial-gradient(60vmax 50vmax at 0% 0%, rgba(12, 32, 20, .9), transparent 70%);
+  background-size: var(--passo) var(--passo), var(--passo) var(--passo), 100% 100vh;
+  background-repeat: repeat, repeat, no-repeat;
+}
+.malha {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  --mx: 50vw; --my: 40vh; --sy: 0;
+  background-image:
+    linear-gradient(rgba(18, 240, 28, .6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 240, 28, .6) 1px, transparent 1px),
+    radial-gradient(circle at var(--mx) var(--my), rgba(18, 240, 28, .14), transparent 32vmax);
+  background-size: 44px 44px, 44px 44px, 100% 100%;
+  background-position: 0 calc(var(--sy) * -1px), 0 0, 0 0;
+  mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), #000, transparent 75%);
+}
+main, .footer, .band { position: relative; z-index: 1; }
+
+/* ---------- Hero (segue o esboço: texto à esquerda, arcos com a foto à direita) ---------- */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
-  padding: calc(96px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 56px max(16px, env(safe-area-inset-left));
-  background:
-    radial-gradient(90% 60% at 50% 110%, rgba(18, 240, 28, .22), transparent 70%),
-    radial-gradient(70% 50% at 0% 0%, var(--em-deep), transparent 70%),
-    var(--em-black);
-  --mx: 50%; --my: 40%;
+  padding: calc(92px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 64px max(16px, env(safe-area-inset-left));
+  background: radial-gradient(90% 50% at 50% 105%, rgba(18, 240, 28, .18), transparent 70%);
 }
-.hero__grid, .hero__spot { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero__grid {
-  background-image:
-    linear-gradient(var(--em-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--em-line) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(80% 70% at 50% 45%, #000 30%, transparent 85%);
-  -webkit-mask-image: radial-gradient(80% 70% at 50% 45%, #000 30%, transparent 85%);
-  opacity: .55;
+.hero__wrap { position: relative; max-width: 1240px; width: 100%; margin: 0 auto; display: grid; gap: 40px; }
+.hero__inner { position: relative; min-width: 0; }
+
+.hero__art { position: relative; width: min(100%, 420px); margin-inline: auto; padding-top: 52px; }
+.hero__sign { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.hero__sign-mark { width: 48px; height: 32px; }
+.hero__sign span { font: 400 15px/1.02 var(--f-marca); color: var(--em-white); }
+.arcos { position: relative; aspect-ratio: 400 / 460; }
+.arcos__linhas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(125, 255, 134, .38); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.arcos__linhas path { vector-effect: non-scaling-stroke; }
+.arcos__tracejado { stroke-dasharray: 4 7; stroke: rgba(18, 240, 28, .55); }
+.arcos__fundo, .arcos__foto { position: absolute; bottom: 0; border-radius: 999px 999px 0 0; }
+.arcos__fundo { left: 37.5%; width: 55%; height: 75%; background: linear-gradient(180deg, rgba(18, 240, 28, .2), rgba(18, 240, 28, 0)); border: 1px solid rgba(18, 240, 28, .3); border-bottom: 0; }
+.arcos__foto {
+  left: 7.5%; width: 60%; height: 82%; overflow: hidden;
+  background: radial-gradient(80% 60% at 50% 100%, rgba(18, 240, 28, .55), transparent 70%), linear-gradient(180deg, var(--em-moss), var(--em-deep));
+  box-shadow: 0 30px 80px -30px rgba(18, 240, 28, .5), inset 0 0 0 1px rgba(125, 255, 134, .25);
 }
-.hero__spot {
-  background-image:
-    linear-gradient(rgba(18, 240, 28, .55) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 240, 28, .55) 1px, transparent 1px),
-    radial-gradient(circle at var(--mx) var(--my), rgba(18, 240, 28, .16), transparent 40%);
-  background-size: 44px 44px, 44px 44px, 100% 100%;
-  mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000, transparent 75%);
-  -webkit-mask-image: radial-gradient(220px circle at var(--mx) var(--my), #000, transparent 75%);
+.arcos__foto img { position: absolute; left: 50%; bottom: 0; width: 135%; max-width: none; height: auto; transform: translateX(-50%); }
+
+.redes { position: absolute; inset: 52px 0 0 0; pointer-events: none; }
+.chip-rede { position: absolute; pointer-events: auto; animation: flutua 6s ease-in-out infinite; }
+.chip-rede a {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px;
+  background: rgba(7, 13, 9, .88); border: 1px solid rgba(125, 255, 134, .35); color: var(--em-green);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px -10px rgba(18, 240, 28, .45);
+  transition: background .25s, color .25s, transform .25s var(--ease-out);
 }
-.hero__inner { position: relative; max-width: 1240px; width: 100%; margin: 0 auto; }
+.chip-rede a:hover, .chip-rede a:focus-visible { background: var(--em-green); color: var(--em-black); transform: scale(1.08); }
+.chip-rede--1 { left: 47%; top: 2%; }
+.chip-rede--2 { left: 86%; top: 22%; animation-delay: -1.2s; }
+.chip-rede--3 { left: 0; top: 42%; animation-delay: -2.4s; }
+.chip-rede--4 { left: 80%; top: 64%; animation-delay: -3.6s; }
+.chip-rede--5 { left: 4%; top: 84%; animation-delay: -4.8s; }
+@keyframes flutua { 50% { transform: translateY(-8px); } }
 
 .clock {
   display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
@@ -164,13 +204,14 @@ ul, ol { padding: 0; list-style: none; }
 .hero__cta { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
 
 .hero__words {
-  position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 18px;
+  position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: 20px;
   display: flex; gap: 10px; font: 400 15px/1 var(--f-display); text-transform: uppercase; letter-spacing: .06em; color: var(--em-fog);
 }
 .hero__words .is-green { color: var(--em-green); }
 
 /* Entrada do hero */
-.hero .clock, .hero__line, .hero__role, .hero__lead, .hero__cta { animation: rise .9s var(--ease-out) both; }
+.hero .clock, .hero__line, .hero__role, .hero__lead, .hero__cta, .hero__art { animation: rise .9s var(--ease-out) both; }
+.hero__art { animation-delay: .2s; }
 .hero__line:nth-child(2) { animation-delay: .08s; }
 .hero__role { animation-delay: .16s; }
 .hero__lead { animation-delay: .22s; }
@@ -382,7 +423,7 @@ ul, ol { padding: 0; list-style: none; }
 .footer {
   position: relative; overflow: hidden;
   padding: 80px max(16px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  background: radial-gradient(90% 70% at 50% 100%, rgba(18, 240, 28, .25), transparent 70%), var(--em-ink);
+  background: radial-gradient(90% 70% at 50% 100%, rgba(18, 240, 28, .25), transparent 70%), rgba(7, 13, 9, .55);
   border-top: 1px solid var(--em-line);
 }
 .footer > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
@@ -410,6 +451,7 @@ ul, ol { padding: 0; list-style: none; }
 @media (min-width: 600px) {
   .hero__title { font-size: min(19vw, 200px); }
   .hero__lead { font-size: 19px; }
+  .hero__art { width: min(100%, 460px); }
   .cards { grid-template-columns: 1fr 1fr; }
   .footer__links { flex-direction: row; flex-wrap: wrap; }
   .term__body { font-size: 15px; }
@@ -437,8 +479,10 @@ ul, ol { padding: 0; list-style: none; }
   }
   .nav__list a:hover { color: var(--em-green); }
   .menu-btn { display: none; }
-  .hero__title { font-size: min(15.5vw, 230px); }
+  .hero__wrap { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 48px; }
+  .hero__title { font-size: min(10.6vw, 168px); }
   .hero__inner { display: grid; justify-items: start; }
+  .hero__art { width: 100%; max-width: 480px; margin-right: 0; }
   .hero__cta { flex-wrap: nowrap; }
   .hero__cta .btn { flex: 0 0 auto; }
   .hero__words { font-size: 22px; bottom: 32px; right: 32px; }
@@ -455,6 +499,7 @@ ul, ol { padding: 0; list-style: none; }
   .hero { min-height: auto; padding-top: calc(84px + env(safe-area-inset-top)); }
   .hero__title { font-size: min(12vw, 120px); }
   .hero__words { display: none; }
+  .hero__art { display: none; }
   .menu__list a { min-height: 48px; font-size: 34px; }
 }
 
@@ -465,4 +510,5 @@ ul, ol { padding: 0; list-style: none; }
   .marquee__track { animation: none; }
   .reveal { opacity: 1; transform: none; }
   .caret { animation: none; }
+  .chip-rede { animation: none; }
 }

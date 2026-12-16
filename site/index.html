@@ -37,6 +37,8 @@
       <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
       <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
       <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
@@ -50,6 +52,7 @@
   </svg>
 
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="malha" aria-hidden="true"></div>
 
   <header class="topbar" id="topo">
     <a class="brand" href="#inicio" aria-label="Emannuel Márdyan — início">
@@ -92,22 +95,47 @@
   <main id="conteudo">
     <!-- HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero__grid" aria-hidden="true"></div>
-      <div class="hero__spot" aria-hidden="true"></div>
-      <div class="hero__inner">
-        <p class="clock" aria-live="off">
-          <svg class="ic clock__icon" aria-hidden="true"><use href="#i-moon"/></svg>
-          <span>Tianguá, CE</span><span class="clock__sep" aria-hidden="true"></span><time class="clock__time">--:--</time>
-        </p>
-        <h1 class="hero__title" id="hero-title">
-          <span class="hero__line">Emannuel</span>
-          <span class="hero__line hero__line--outline">Márdyan</span>
-        </h1>
-        <p class="hero__role">Engenharia de software <span>&amp;</span> comunicação</p>
-        <p class="hero__lead">Sites, sistemas sob medida e agentes de IA para quem quer <strong>tecnologia que funciona pra todo mundo</strong>.</p>
-        <div class="hero__cta">
-          <a class="btn" href="#monte">Monte seu projeto <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
+      <div class="hero__wrap">
+        <div class="hero__inner">
+          <p class="clock" aria-live="off">
+            <svg class="ic clock__icon" aria-hidden="true"><use href="#i-moon"/></svg>
+            <span>Tianguá, CE</span><span class="clock__sep" aria-hidden="true"></span><time class="clock__time">--:--</time>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line">Emannuel</span>
+            <span class="hero__line hero__line--outline">Márdyan</span>
+          </h1>
+          <p class="hero__role">Engenharia de software <span>&amp;</span> comunicação</p>
+          <p class="hero__lead">Sites, sistemas sob medida e agentes de IA para quem quer <strong>tecnologia que funciona pra todo mundo</strong>.</p>
+          <div class="hero__cta">
+            <a class="btn" href="#monte">Monte seu projeto <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
+          </div>
+        </div>
+
+        <div class="hero__art">
+          <p class="hero__sign" aria-hidden="true">
+            <svg class="hero__sign-mark"><use href="#i-em"/></svg>
+            <span>Digital<br>Creator</span>
+          </p>
+          <div class="arcos" aria-hidden="true">
+            <svg class="arcos__linhas" viewBox="0 0 400 460" preserveAspectRatio="none">
+              <path d="M30 460 V250 A120 120 0 0 1 270 250 V460"/>
+              <path d="M150 460 V170 A110 110 0 0 1 370 170 V460"/>
+              <path d="M70 120 Q200 -10 330 60" class="arcos__tracejado"/>
+            </svg>
+            <div class="arcos__fundo"></div>
+            <div class="arcos__foto">
+              <picture><source srcset="assets/emannuel.webp" type="image/webp"><img src="assets/emannuel.png" alt="" width="384" height="480" decoding="async" fetchpriority="high"></picture>
+            </div>
+          </div>
+          <ul class="redes" aria-label="Redes sociais">
+            <li class="chip-rede chip-rede--1"><a href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener" aria-label="YouTube @emannuel.mardyan"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+            <li class="chip-rede chip-rede--2"><a href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener" aria-label="Instagram @emannuel.dev"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+            <li class="chip-rede chip-rede--3"><a href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener" aria-label="LinkedIn emannuelmardyan7"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+            <li class="chip-rede chip-rede--4"><a href="https://wa.me/5588992745456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></a></li>
+            <li class="chip-rede chip-rede--5"><a href="#servicos" aria-label="Serviços"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></a></li>
+          </ul>
         </div>
       </div>
       <div class="hero__words" aria-hidden="true">
@@ -302,6 +330,8 @@ autenticidade não se copia.</code></pre>
     <div class="footer__links">
       <a class="btn" href="https://wa.me/5588992745456" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg> WhatsApp</a>
       <a class="btn btn--ghost" href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg> @emannuel.dev</a>
+      <a class="btn btn--ghost" href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg> YouTube</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
     </div>
     <div class="footer__base">
       <svg class="footer__mark" aria-hidden="true"><use href="#i-em"/></svg>
