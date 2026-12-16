@@ -55,18 +55,21 @@
   <div class="malha" aria-hidden="true"></div>
 
   <header class="topbar" id="topo">
+    <nav class="nav nav--esq" aria-label="Principal">
+      <ul class="nav__list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+      </ul>
+    </nav>
     <a class="brand" href="#inicio" aria-label="Emannuel Márdyan — início">
       <svg class="brand__mark" aria-hidden="true"><use href="#i-em"/></svg>
       <span class="brand__name">Digital<br>Creator</span>
     </a>
-    <nav class="nav" aria-label="Principal">
+    <nav class="nav nav--dir" aria-label="Trabalho">
       <ul class="nav__list">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#servicos">Serviços</a></li>
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#processo">Processo</a></li>
       </ul>
-      <a class="btn btn--small" href="#monte">Monte seu projeto</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
       <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -97,10 +100,6 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero__wrap">
         <div class="hero__inner">
-          <p class="clock" aria-live="off">
-            <svg class="ic clock__icon" aria-hidden="true"><use href="#i-moon"/></svg>
-            <span>Tianguá, CE</span><span class="clock__sep" aria-hidden="true"></span><time class="clock__time">--:--</time>
-          </p>
           <h1 class="hero__title" id="hero-title">
             <span class="hero__line">Emannuel</span>
             <span class="hero__line hero__line--outline">Márdyan</span>
@@ -111,35 +110,16 @@
             <a class="btn" href="#monte">Monte seu projeto <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
           </div>
+          <ul class="hero__redes" aria-label="Redes sociais">
+            <li><a href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
         </div>
 
         <div class="hero__art">
-          <p class="hero__sign" aria-hidden="true">
-            <svg class="hero__sign-mark"><use href="#i-em"/></svg>
-            <span>Digital<br>Creator</span>
-          </p>
-          <div class="arcos" aria-hidden="true">
-            <svg class="arcos__linhas" viewBox="0 0 400 460" preserveAspectRatio="none">
-              <path d="M30 460 V250 A120 120 0 0 1 270 250 V460"/>
-              <path d="M150 460 V170 A110 110 0 0 1 370 170 V460"/>
-              <path d="M70 120 Q200 -10 330 60" class="arcos__tracejado"/>
-            </svg>
-            <div class="arcos__fundo"></div>
-            <div class="arcos__foto">
-              <picture><source srcset="assets/emannuel.webp" type="image/webp"><img src="assets/emannuel.png" alt="" width="384" height="480" decoding="async" fetchpriority="high"></picture>
-            </div>
-          </div>
-          <ul class="redes" aria-label="Redes sociais">
-            <li class="chip-rede chip-rede--1"><a href="https://www.youtube.com/@emannuel.mardyan" target="_blank" rel="noopener" aria-label="YouTube @emannuel.mardyan"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
-            <li class="chip-rede chip-rede--2"><a href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener" aria-label="Instagram @emannuel.dev"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-            <li class="chip-rede chip-rede--3"><a href="https://www.linkedin.com/in/emannuelmardyan7" target="_blank" rel="noopener" aria-label="LinkedIn emannuelmardyan7"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-            <li class="chip-rede chip-rede--4"><a href="https://wa.me/5588992745456" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg></a></li>
-            <li class="chip-rede chip-rede--5"><a href="#servicos" aria-label="Serviços"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></a></li>
-          </ul>
+          <picture><source srcset="assets/emannuel.webp" type="image/webp"><img src="assets/emannuel.png" alt="Emannuel Márdyan" width="384" height="480" decoding="async" fetchpriority="high"></picture>
         </div>
-      </div>
-      <div class="hero__words" aria-hidden="true">
-        <span>Visão.</span><span>Execução.</span><span class="is-green">Resultado.</span>
       </div>
     </section>
 

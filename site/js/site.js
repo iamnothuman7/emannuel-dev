@@ -66,23 +66,6 @@
   menuClose.addEventListener("click", () => closeMenu());
   $$(".menu__list a").forEach((a) => a.addEventListener("click", () => closeMenu(false)));
 
-  /* ===== Relógio ao vivo (Tianguá, CE) ===== */
-  const clockTime = $(".clock__time");
-  const clockIcon = $(".clock__icon use");
-  const fmt = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Fortaleza", hour: "2-digit", minute: "2-digit", hour12: false });
-  function tick() {
-    const parts = fmt.formatToParts(new Date());
-    const h = parts.find((p) => p.type === "hour").value;
-    const m = parts.find((p) => p.type === "minute").value;
-    clockTime.innerHTML = `${h}<span class="colon">:</span>${m}`;
-    clockTime.setAttribute("datetime", `${h}:${m}`);
-    const hour = Number(h);
-    clockIcon.setAttribute("href", hour >= 18 || hour < 6 ? "#i-moon" : "#i-sun");
-  }
-  tick();
-  setInterval(tick, 15000);
-  if (!reduced) setInterval(() => clockTime.classList.toggle("blink-off"), 1000);
-
   /* ===== Malha única: brilho que segue o cursor/toque e acompanha a rolagem ===== */
   const malha = $(".malha");
   let pointerActive = false, idleTimer, t0 = performance.now(), malhaPendente = false;
