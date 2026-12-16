@@ -5,27 +5,27 @@
   /* ===== Edite aqui os projetos ===== */
   const PROJETOS = [
     {
-      nome: "Hotibi", tipo: "Sistema · Hotelaria", cor: "#ffc400", img: "hotibi",
+      nome: "Hotibi", tipo: "Sistema para hotelaria", cor: "#ffc400", img: "hotibi",
       descricao: "Gestão completa para pousadas e hotéis: reservas, mapa de ocupação, limpeza, equipe e caixa, com site próprio para o hóspede reservar direto.",
       tags: ["SaaS", "Reservas", "Mercado Pago"], url: "https://hotibi.com.br",
     },
     {
-      nome: "IBIAPEX", tipo: "Plataforma · Rede de negócios", cor: "#dce9a7", img: "ibiapex",
+      nome: "IBIAPEX", tipo: "Rede de negócios da Ibiapaba", cor: "#dce9a7", img: "ibiapex",
       descricao: "Rede de empresas, profissionais e instituições da Serra da Ibiapaba, com vagas, parcerias, fórum, eventos e demandas.",
       tags: ["Plataforma", "App instalável", "Regional"], url: "https://ibiapex.com",
     },
     {
-      nome: "Equipe Morcego", tipo: "Site · Sistema de eventos", cor: "#ff7a28", img: "equipemorcego",
+      nome: "Equipe Morcego", tipo: "Site e inscrições de eventos", cor: "#ff7a28", img: "equipemorcego",
       descricao: "Site da equipe off-road de Tianguá com inscrições online, Pix e cartão, credenciamento por QR Code e área do participante.",
       tags: ["Inscrições", "Pagamentos", "QR Code"], url: "https://equipemorcego.com",
     },
     {
-      nome: "Lumina Moda Praia", tipo: "E-commerce · Moda", cor: "#e0407f", img: "lumina",
+      nome: "Lumina Moda Praia", tipo: "Loja virtual de moda praia", cor: "#e0407f", img: "lumina",
       descricao: "Loja de moda praia de Tianguá para todo o Brasil: vitrine online, conta da cliente, acompanhamento de pedido e atendimento no WhatsApp.",
       tags: ["Loja online", "Pedidos", "WhatsApp"], url: "https://luminamodapraia.com",
     },
     {
-      nome: "Tiago Ismar", tipo: "Site pessoal · Ibiapaba", cor: "#d5eb64", img: "tiagoismar",
+      nome: "Tiago Ismar", tipo: "Site pessoal", cor: "#d5eb64", img: "tiagoismar",
       descricao: "Site pessoal com o mote “Um olhar daqui”, apresentando a Serra da Ibiapaba com fotos reais e creditadas de 16 cidades.",
       tags: ["Site", "Galeria", "Mobile first"], url: "https://tiagoismar.com",
     },
