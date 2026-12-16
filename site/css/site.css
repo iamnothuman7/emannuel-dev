@@ -129,7 +129,7 @@ body {
 @media (max-width: 767px) { .chuva { opacity: .32; } }
 main, .footer, .band { position: relative; z-index: 1; }
 
-/* ---------- Hero (segue o esboço: texto à esquerda, arcos com a foto à direita) ---------- */
+/* ---------- Hero ---------- */
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
@@ -139,40 +139,19 @@ main, .footer, .band { position: relative; z-index: 1; }
 .hero__wrap { position: relative; max-width: 1240px; width: 100%; margin: 0 auto; display: grid; gap: 40px; }
 .hero__inner { position: relative; min-width: 0; }
 
-/* Foto solta: sem moldura, dissolvendo na página por degradê */
-.hero__art { position: relative; width: min(100%, 360px); margin: -56px auto -64px; pointer-events: none; }
-.hero__art::before {
-  content: ""; position: absolute; inset: 18% -20% 0; z-index: -1;
-  background: radial-gradient(50% 55% at 50% 60%, rgba(18, 240, 28, .22), transparent 70%);
+/* Mosaico: retrato de estúdio + duas fotos de trabalho */
+.hero__art { position: relative; width: 100%; max-width: 520px; margin: 4px auto 0; }
+.mosaico {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px; aspect-ratio: 1 / 1.05;
 }
-.hero__art picture { position: relative; display: block; z-index: 1; }
-.hero__art picture img {
-  width: 100%; height: auto;
-  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 96%);
-  mask-image: linear-gradient(180deg, #000 62%, transparent 96%);
-}
-/* Círculos girando atrás da foto */
-.orbitas { position: absolute; left: 50%; top: 44%; width: 118%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 0; }
-.orbitas i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(125, 255, 134, .22); animation: gira 38s linear infinite; }
-.orbitas i::before { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--em-green); box-shadow: 0 0 14px var(--em-green); }
-.orbitas i:nth-child(2) { inset: 13%; border-style: dashed; border-color: rgba(18, 240, 28, .3); animation-duration: 26s; animation-direction: reverse; }
-.orbitas i:nth-child(2)::before { top: auto; bottom: -4px; width: 6px; height: 6px; margin-left: -3px; }
-.orbitas i:nth-child(3) { inset: 27%; border-color: rgba(125, 255, 134, .14); animation-duration: 18s; }
-.orbitas i:nth-child(3)::before { left: 0; top: 50%; margin: -3px 0 0 -3px; width: 6px; height: 6px; background: var(--em-green-soft); }
-@keyframes gira { to { transform: rotate(360deg); } }
-
-/* Colagem: fotos de trabalho atrás do retrato */
-.colagem {
-  position: absolute; z-index: 0; margin: 0; overflow: hidden; border-radius: 16px;
-  border: 1px solid rgba(125, 255, 134, .28); background: var(--em-deep);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .9), 0 0 0 6px rgba(3, 6, 4, .55);
-  animation: colagem 9s ease-in-out infinite;
-}
-.colagem img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.82); }
-.colagem::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(3, 6, 4, .55)); }
-.colagem--a { left: 0; top: 16%; width: 38%; aspect-ratio: 4 / 5; --r: -6deg; transform: rotate(var(--r)); }
-.colagem--b { right: 0; top: 36%; width: 46%; aspect-ratio: 1000 / 793; --r: 5deg; transform: rotate(var(--r)); animation-delay: -4.5s; }
-@keyframes colagem { 50% { transform: rotate(var(--r)) translateY(-8px); } }
+.mosaico__item { position: relative; margin: 0; overflow: hidden; border-radius: 18px; background: var(--em-deep); }
+.mosaico__item img { width: 100%; height: 100%; object-fit: cover; }
+.mosaico__item--principal { grid-row: 1 / span 2; border-radius: 24px; box-shadow: 0 40px 80px -40px rgba(18, 240, 28, .45); }
+.mosaico__item--principal img { object-position: 50% 22%; }
+.mosaico__item--podemos img { object-position: 62% 50%; }
+.mosaico__item--trabalho img { object-position: 50% 28%; }
+.mosaico__item::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(244, 247, 244, .1); pointer-events: none; }
 .hero__redes { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 22px; }
 .hero__redes a {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
@@ -200,7 +179,7 @@ main, .footer, .band { position: relative; z-index: 1; }
 }
 .hero__role {
   text-wrap: balance;
-  margin-top: 22px; font: 600 15px/1.4 var(--f-mono); color: var(--em-green-soft); text-transform: uppercase; letter-spacing: .08em;
+  margin-top: 22px; font: 700 17px/1.4 var(--f-body); color: var(--em-green-soft);
 }
 .hero__role span { color: var(--em-fog); }
 .hero__lead { margin-top: 12px; max-width: 36ch; text-wrap: pretty; font-size: 17px; color: var(--em-mist); }
@@ -254,13 +233,15 @@ main, .footer, .band { position: relative; z-index: 1; }
 .no-js .reveal { opacity: 1; transform: none; }
 
 /* ---------- Sobre ---------- */
-.about { display: grid; gap: 28px; }
-.about__foto { position: relative; margin: 28px 0 0; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; max-height: 560px; border: 1px solid var(--em-line); }
-.about__foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.about__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(3, 6, 4, .5)), linear-gradient(0deg, rgba(18, 240, 28, .06), rgba(18, 240, 28, .06)); pointer-events: none; }
-.pilares { display: grid; gap: 0; margin-top: 32px; border-top: 1px solid var(--em-line); }
-.pilares li { display: grid; gap: 4px; padding: 18px 0; border-bottom: 1px solid var(--em-line); }
-.pilares b { font: 400 24px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; }
+.about { display: grid; gap: 36px; }
+.about__foto { position: relative; margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; }
+.about__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 25%; }
+@media (min-width: 600px) and (max-width: 1023px) { .about__foto { aspect-ratio: 16 / 10; } .about__foto img { object-position: 60% 30%; } }
+.about__foto::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(244, 247, 244, .1); pointer-events: none; }
+.about__text { display: grid; align-content: center; gap: 22px; min-width: 0; }
+.pilares { display: grid; border-top: 1px solid var(--em-line); }
+.pilares li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--em-line); }
+.pilares b { font-weight: 800; font-size: 18px; color: var(--em-white); }
 .pilares span { color: var(--em-mist); }
 .section__lead { text-wrap: pretty; margin-top: 14px; max-width: 52ch; color: var(--em-mist); font-size: 17px; }
 
@@ -448,7 +429,7 @@ main, .footer, .band { position: relative; z-index: 1; }
 @media (min-width: 600px) {
   .hero__title { font-size: min(19vw, 200px); }
   .hero__lead { font-size: 19px; }
-  .hero__art { width: min(100%, 420px); }
+  .hero__art { max-width: 560px; }
   .cards { grid-template-columns: 1fr 1fr; }
   .redes-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .redes-cards li:first-child { grid-column: 1 / -1; }
@@ -457,8 +438,6 @@ main, .footer, .band { position: relative; z-index: 1; }
 @media (min-width: 768px) {
   .section { padding-block: 110px; padding-inline: max(32px, env(safe-area-inset-left)); }
   .hero { padding-inline: 32px; }
-  .pilares { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 0; }
-  .pilares li { border-bottom: 0; border-top: 1px solid rgba(18, 240, 28, .45); }
   .projects__list { grid-template-columns: 1fr 1fr; }
   .proj--destaque { grid-column: 1 / -1; }
   .proj--destaque .proj__link { grid-template-columns: 1.35fr 1fr; align-items: center; }
@@ -486,22 +465,18 @@ main, .footer, .band { position: relative; z-index: 1; }
   .hero__wrap { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 48px; }
   .hero__title { font-size: min(10.6vw, 168px); }
   .hero__inner { display: grid; justify-items: start; }
-  .hero { padding-bottom: 0; justify-content: flex-end; }
-  .hero__wrap { align-items: end; min-height: calc(100svh - 92px); }
-  .hero__inner { align-self: center; padding-bottom: 40px; }
-  .hero__art { width: 100%; max-width: 640px; margin: 0 -24px 0 auto; align-self: end; }
-  .orbitas { top: 42%; width: 104%; }
-  .hero__art picture img { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+  .hero__art { max-width: 600px; margin: 0 0 0 auto; }
   .hero__cta { flex-wrap: nowrap; }
   .hero__cta .btn { flex: 0 0 auto; }
   .cards { grid-template-columns: repeat(4, 1fr); }
+  .about { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 64px; }
+  .about .title { font-size: clamp(48px, 5vw, 76px); }
+  .about__foto { max-height: 680px; }
   .redes-cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .redes-cards li:first-child { grid-column: auto; }
   .rede { grid-template-columns: 1fr; }
   .rede__icone { grid-row: auto; margin-bottom: 10px; }
   .rede__info { font-size: 14px; }
-  .about .title { font-size: clamp(44px, 5.4vw, 80px); }
-  .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 56px; }
   .repos { grid-template-columns: repeat(4, 1fr); }
   .card { padding: 28px; min-height: 340px; }
   .steps { grid-template-columns: repeat(4, 1fr); padding-left: 0; padding-top: 34px; gap: 28px; }
@@ -514,7 +489,8 @@ main, .footer, .band { position: relative; z-index: 1; }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { min-height: auto; padding-top: calc(84px + env(safe-area-inset-top)); }
   .hero__title { font-size: min(12vw, 120px); }
-  .hero__art { display: none; }
+  .hero__wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+  .hero__art { max-width: 330px; margin: 0; }
   .menu__list a { min-height: 48px; font-size: 34px; }
 }
 
@@ -524,5 +500,5 @@ main, .footer, .band { position: relative; z-index: 1; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .marquee__track { animation: none; }
   .reveal { opacity: 1; transform: none; }
-  .orbitas i, .colagem { animation: none; }
+  .hero__art { animation: none; }
 }
