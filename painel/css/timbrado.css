@@ -111,21 +111,28 @@
 .rec-data { text-align: right; font-weight: 600; }
 
 /* prévia de configurações (somente cabeçalho, reduzida) */
-.folha--mini { min-height: 0; height: 44mm; box-shadow: none; zoom: .55; }
+.folha--mini { min-height: 0; height: 44mm; box-shadow: none; }
 .folha--mini .timbre-base, .folha--mini .timbre-marca, .folha--mini .folha__moldura { display: none; }
-@media (min-width: 600px) { .folha--mini { zoom: .7; } }
-.previa-timbre { overflow-x: auto; }
+.previa-timbre { overflow: hidden; }
+
+/* páginas montadas pela paginação: cada uma com cabeçalho e rodapé próprios */
+.folha.pagina { height: 297mm; min-height: 0; margin: 0 auto 8mm; }
+.folha__area { position: absolute; top: 42mm; bottom: 24mm; left: 0; right: 0; overflow: hidden; z-index: 1; }
+.folha__area > .folha__corpo > :first-child { margin-top: 0; }
+.timbre-pagina { margin-left: 4mm; padding-left: 4mm; border-left: .3mm solid var(--linha); white-space: nowrap; color: var(--tinta); font-weight: 600; }
+.timbre-base .timbre-local { margin-left: auto; }
+/* área invisível usada só para medir antes de paginar */
+.medida { position: absolute; left: -10000px; top: 0; width: 210mm; visibility: hidden; pointer-events: none; }
 
 /* ------------------------------------------------------------ impressão */
 @page { size: A4; margin: 0; }
 @media print {
-  html, body { background: #fff !important; color: #000; overflow: visible !important; min-height: 0; }
+  html, body { background: #fff !important; color: #000; overflow: visible !important; min-height: 0 !important; height: auto !important; }
   body > :not(#previa) { display: none !important; }
   .previa { position: static !important; overflow: visible !important; background: #fff !important; inset: auto; }
   .previa__barra { display: none !important; }
   .previa__palco { padding: 0 !important; overflow: visible !important; }
-  .folha { width: 210mm; min-height: 0; margin: 0; box-shadow: none; overflow: visible; }
-  .timbre-topo, .timbre-base, .timbre-faixa, .timbre-marca { position: fixed; }
-  .timbre-topo { top: 0; } .timbre-base { bottom: 0; }
-  .timbre-faixa { top: 0; bottom: 0; height: 297mm; }
+  #documento { zoom: 1 !important; }
+  .folha.pagina { width: 210mm; height: 296.9mm; margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+  .folha.pagina:last-child { break-after: auto; page-break-after: auto; }
 }

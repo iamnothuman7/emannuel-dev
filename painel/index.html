@@ -64,6 +64,7 @@
       </header>
       <main id="conteudo" class="conteudo" tabindex="-1"></main>
     </div>
+    <nav class="abas" id="abas" aria-label="Navegação rápida"></nav>
   </div>
 
   <!-- Diálogo genérico -->
@@ -82,7 +83,7 @@
   <div id="previa" class="previa" hidden>
     <div class="previa__barra">
       <button class="btn btn--fantasma" type="button" id="previa-fechar"><svg class="i"><use href="#i-arrow-left"/></svg>Voltar</button>
-      <p class="previa__dica">Em “Destino”, escolha <strong>Salvar como PDF</strong>. Desative “Cabeçalhos e rodapés” do navegador.</p>
+      <p class="previa__info"><strong id="previa-paginas"></strong><span class="previa__dica">Na janela que abrir, escolha <b>Salvar como PDF</b>. No computador, desmarque “Cabeçalhos e rodapés”. No iPhone, toque em Compartilhar e depois em Salvar em Arquivos.</span></p>
       <button class="btn btn--primario" type="button" id="previa-imprimir"><svg class="i"><use href="#i-printer"/></svg>Gerar PDF</button>
     </div>
     <div class="previa__palco"><div id="documento"></div></div>

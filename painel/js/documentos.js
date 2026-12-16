@@ -180,17 +180,128 @@ const Doc = (() => {
     return { html: moldura({ tipo: 'Recibo', numero, dataDoc: dataPg, empresa: e, corpo, classe: 'folha--recibo' }), numero };
   }
 
+  // ------------------------------------------------------------ paginação
+  // Cada página A4 é montada aqui com o próprio cabeçalho e rodapé. Não depende de
+  // position: fixed nem de thead repetido na impressão, o que falha no Safari e no celular.
+  const NAO_DIVIDIR = '.prop-capa, .ct-capa, .doc-total, .doc-aceite, .doc-assinaturas, .assinatura, .prop-meta, .rec-texto, .rec-data, tr';
+  const ehTitulo = (el) => /^H[1-6]$/.test(el.tagName);
+  const filhosDe = (el) => (el.tagName === 'TABLE' ? [...(el.tBodies[0] ? el.tBodies[0].rows : [])] : [...el.children]);
+  const divisivel = (el) => ['SECTION', 'DIV', 'UL', 'OL', 'TABLE'].includes(el.tagName) && !el.matches(NAO_DIVIDIR) && filhosDe(el).length > 1;
+
+  function casca(orig) {
+    const s = orig.cloneNode(false);
+    if (orig.tagName === 'TABLE') {
+      if (orig.tHead) s.append(orig.tHead.cloneNode(true));
+      s.append(document.createElement('tbody'));
+    }
+    return s;
+  }
+  const dentro = (s) => (s.tagName === 'TABLE' ? s.tBodies[0] : s);
+
+  async function paginar(origem, palco) {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    // numeração explícita para listas que podem quebrar entre páginas
+    origem.querySelectorAll('ol').forEach((ol) => { let n = ol.start || 1; [...ol.children].forEach((li) => { li.value = n++; }); });
+    const paginas = [];
+    let area; let alvo; let usados = 0;
+    const caminho = [];
+
+    const novaPagina = () => {
+      const pag = document.createElement('article');
+      pag.className = origem.className + ' pagina';
+      ['.timbre-topo', '.timbre-faixa', '.timbre-marca'].forEach((sel) => { const el = origem.querySelector(sel); if (el) pag.append(el.cloneNode(true)); });
+      area = document.createElement('div'); area.className = 'folha__area';
+      const corpo = document.createElement('div'); corpo.className = 'folha__corpo';
+      area.append(corpo); pag.append(area);
+      pag.append(origem.querySelector('.timbre-base').cloneNode(true));
+      palco.append(pag); paginas.push(pag);
+      usados = 0;
+      alvo = corpo;
+      for (const orig of caminho) { const s = casca(orig); alvo.append(s); alvo = dentro(s); }
+    };
+    const cabe = () => area.scrollHeight <= area.clientHeight + 1;
+    const podar = () => { // remove cascas que ficaram vazias no fim da página
+      let el = alvo;
+      while (el && !el.classList.contains('folha__corpo') && !el.children.length) {
+        const pai = el.tagName === 'TBODY' ? el.parentElement.parentElement : el.parentElement;
+        (el.tagName === 'TBODY' ? el.parentElement : el).remove();
+        el = pai;
+      }
+    };
+    const quebrar = () => { podar(); novaPagina(); };
+    const tentar = (no) => { alvo.append(no); if (cabe()) { usados++; return true; } no.remove(); return false; };
+
+    function colocar(orig) {
+      if (tentar(orig.cloneNode(true))) return;
+      if (divisivel(orig)) {
+        const s = casca(orig); alvo.append(s); alvo = dentro(s); caminho.push(orig);
+        const filhos = filhosDe(orig);
+        filhos.forEach((f, i) => {
+          const prox = filhos[i + 1];
+          if (ehTitulo(f) && prox) { // título não fica sozinho no pé da página
+            const t = f.cloneNode(true); const amostra = divisivel(prox) ? casca(prox) : prox.cloneNode(true);
+            if (divisivel(prox)) dentro(amostra).append(filhosDe(prox)[0].cloneNode(true));
+            alvo.append(t, amostra);
+            const ok = cabe(); t.remove(); amostra.remove();
+            if (!ok && usados) quebrar();
+          }
+          colocar(f);
+        });
+        caminho.pop();
+        const s2 = alvo.tagName === 'TBODY' ? alvo.parentElement : alvo;
+        alvo = s2.parentElement;
+        if (!s2.children.length || (s2.tagName === 'TABLE' && !s2.tBodies[0].rows.length)) s2.remove();
+        return;
+      }
+      if (usados) { quebrar(); if (tentar(orig.cloneNode(true))) return; }
+      alvo.append(orig.cloneNode(true)); usados++; // maior que uma página: segue mesmo assim
+    }
+
+    novaPagina();
+    [...origem.querySelector('.folha__corpo').children].forEach(colocar);
+    podar();
+    paginas.forEach((pg, i) => {
+      const n = document.createElement('p');
+      n.className = 'timbre-pagina';
+      n.textContent = `${i + 1} / ${paginas.length}`;
+      pg.querySelector('.timbre-base').append(n);
+    });
+    return paginas;
+  }
+
   // ------------------------------------------------------------ prévia / PDF
   let tituloOriginal = document.title;
-  function abrir(html, nomeArquivo) {
+  const docEl = () => document.getElementById('documento');
+  function ajustarZoom() {
     const previa = document.getElementById('previa');
-    document.getElementById('documento').innerHTML = html;
+    if (previa.hidden) return;
+    const pg = docEl().querySelector('.folha');
+    if (!pg) return;
+    docEl().style.zoom = '';
+    const largura = pg.offsetWidth;
+    const livre = document.documentElement.clientWidth - 24;
+    docEl().style.zoom = largura > livre ? String(livre / largura) : '';
+  }
+  async function abrir(html, nomeArquivo) {
+    const previa = document.getElementById('previa');
+    const destino = docEl();
+    destino.style.zoom = '';
+    destino.innerHTML = '';
     tituloOriginal = document.title;
     document.title = nomeArquivo; // nome sugerido para o PDF
     previa.hidden = false;
     document.body.classList.add('imprimindo-previa');
     previa.scrollTop = 0;
-    document.getElementById('previa-imprimir').focus();
+    const medida = document.createElement('div');
+    medida.className = 'medida';
+    medida.innerHTML = html;
+    document.body.append(medida);
+    try {
+      const paginas = await paginar(medida.querySelector('.folha'), destino);
+      document.getElementById('previa-paginas').textContent = paginas.length === 1 ? '1 página' : `${paginas.length} páginas`;
+    } finally { medida.remove(); }
+    ajustarZoom();
+    document.getElementById('previa-imprimir').focus({ preventScroll: true });
   }
   function fechar() {
     document.getElementById('previa').hidden = true;
@@ -199,9 +310,12 @@ const Doc = (() => {
   }
   document.getElementById('previa-fechar').addEventListener('click', fechar);
   document.getElementById('previa-imprimir').addEventListener('click', () => window.print());
+  window.addEventListener('resize', ajustarZoom);
+  window.addEventListener('beforeprint', () => { docEl().style.zoom = ''; });
+  window.addEventListener('afterprint', ajustarZoom);
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && !document.getElementById('previa').hidden && !document.getElementById('dialogo').open) fechar();
   });
 
-  return { proposta, contrato, recibo, abrir, fechar, variaveisContrato, preencher, qualificacaoCliente, moldura };
+  return { proposta, contrato, recibo, abrir, fechar, variaveisContrato, preencher, qualificacaoCliente, moldura, paginar };
 })();

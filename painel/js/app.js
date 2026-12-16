@@ -43,6 +43,9 @@
   // ================================================================ sessão
   async function iniciar() {
     $('#nav').innerHTML = NAV.map((n) => `<a href="#/${n.rota}" data-rota="${n.rota}">${icone(n.icone)}<span>${n.nome}</span></a>`).join('');
+    $('#abas').innerHTML = NAV.slice(0, 4).map((n) => `<a href="#/${n.rota}" data-rota="${n.rota}">${icone(n.icone)}<span>${n.nome}</span></a>`).join('')
+      + `<button type="button" id="abas-mais" aria-controls="lateral">${icone('menu')}<span>Mais</span></button>`;
+    $('#abas-mais').addEventListener('click', () => menu(true));
     let st;
     try { st = await api('estado', { semRedirecionar: true }); } catch { st = { logado: false, acessoDefinido: true }; }
     if (st.logado) entrarNoApp(); else mostrarLogin(st.acessoDefinido);
@@ -142,7 +145,9 @@
     const q = new URLSearchParams(consulta || '');
     const base = partes[0] || 'inicio';
     seq += 1;
-    $$('#nav a').forEach((a) => a.classList.toggle('ativo', a.dataset.rota === base));
+    $$('#nav a, #abas a').forEach((a) => a.classList.toggle('ativo', a.dataset.rota === base));
+    $('#abas-mais').classList.toggle('ativo', !NAV.slice(0, 4).some((n) => n.rota === base));
+    document.body.classList.toggle('com-barra', false);
     conteudo.innerHTML = '<div class="carregando" aria-label="Carregando"><span></span></div>';
     try {
       switch (base) {
@@ -701,7 +706,13 @@ Esta proposta reúne o que entendi do seu momento e o caminho que sugiro para ch
             </div>
           </div>
         </aside>
-      </form>`;
+      </form>
+      <div class="editor__barra">
+        <p><small>Total</small><b id="barra-total">R$ 0,00</b></p>
+        <button type="button" class="btn btn--claro" data-acao="pdf" aria-label="Ver no timbrado e gerar PDF">${icone('printer')}<span>PDF</span></button>
+        <button type="submit" form="form-prop" class="btn btn--primario">${icone('check')}<span>Salvar</span></button>
+      </div>`;
+    document.body.classList.add('com-barra');
 
     const form = $('#form-prop', area);
     const itensEl = $('#itens', area);
@@ -729,6 +740,7 @@ Esta proposta reúne o que entendi do seu momento e o caminho que sugiro para ch
       const tot = Math.max(sub - desc, 0);
       $('#subtotal', area).textContent = moeda(sub);
       $('#total', area).textContent = moeda(tot);
+      $('#barra-total', area).textContent = moeda(tot);
       $('#total-extenso', area).textContent = U.extenso(tot);
       return { sub, desc, tot };
     }
@@ -930,10 +942,20 @@ Esta proposta reúne o que entendi do seu momento e o caminho que sugiro para ch
             </div>
           </div>
         </aside>
-      </form>`;
+      </form>
+      <div class="editor__barra">
+        <p><small>Valor</small><b id="barra-total">${moeda(c.valor)}</b></p>
+        <button type="button" class="btn btn--claro" data-acao="pdf" aria-label="Ver no timbrado e gerar PDF">${icone('printer')}<span>PDF</span></button>
+        <button type="submit" form="form-ct" class="btn btn--primario">${icone('check')}<span>Salvar</span></button>
+      </div>`;
+    document.body.classList.add('com-barra');
 
     const form = $('#form-ct', area);
-    form.valor.addEventListener('input', () => { $('#ct-total', area).textContent = moeda(centavos(form.valor.value)); });
+    form.valor.addEventListener('input', () => {
+      const v = moeda(centavos(form.valor.value));
+      $('#ct-total', area).textContent = v;
+      $('#barra-total', area).textContent = v;
+    });
     form.proposta_id.addEventListener('change', async () => {
       if (!form.proposta_id.value) return;
       const p = await api('propostas/' + form.proposta_id.value);
@@ -1075,8 +1097,18 @@ Esta proposta reúne o que entendi do seu momento e o caminho que sugiro para ch
     const fe = $('#form-empresa', area);
     const previa = () => {
       const dados = { ...e, ...Object.fromEntries(new FormData(fe)) };
-      $('#previa-timbre', area).innerHTML = Doc.moldura({ tipo: 'Proposta comercial', numero: 'PROP-' + hojeISO().slice(0, 4) + '-001', dataDoc: hojeISO(), empresa: dados, corpo: '', classe: 'folha--mini' });
+      const caixa = $('#previa-timbre', area);
+      caixa.innerHTML = Doc.moldura({ tipo: 'Proposta comercial', numero: 'PROP-' + hojeISO().slice(0, 4) + '-001', dataDoc: hojeISO(), empresa: dados, corpo: '', classe: 'folha--mini' });
+      ajustarMini();
     };
+    // a miniatura do cabeçalho acompanha a largura do cartão
+    const ajustarMini = () => {
+      const caixa = $('#previa-timbre', area); const f = caixa && caixa.querySelector('.folha');
+      if (!f) return;
+      f.style.zoom = '';
+      f.style.zoom = String(Math.min(1, caixa.clientWidth / f.offsetWidth));
+    };
+    window.addEventListener('resize', ajustarMini);
     previa();
     fe.addEventListener('input', previa);
     fe.addEventListener('submit', async (ev) => {
