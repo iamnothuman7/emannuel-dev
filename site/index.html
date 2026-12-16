@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Emannuel Márdyan — Sites, Sistemas e Comunicação</title>
-  <meta name="description" content="Emannuel Márdyan, engenheiro de software e comunicador na Serra da Ibiapaba. Sites, sistemas sob medida, agentes de IA e comunicação. Visão. Execução. Resultado.">
+  <meta name="description" content="Emannuel Márdyan: sites, sistemas de gestão e automações para empresas. Engenharia de software e comunicação em Tianguá, CE.">
   <meta name="theme-color" content="#030604">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Emannuel Márdyan — Dev & Comunicação">
-  <meta property="og:description" content="Sites, sistemas sob medida, agentes de IA e comunicação. Tecnologia que funciona pra todo mundo.">
+  <meta property="og:description" content="Sites, sistemas de gestão e automações para empresas. Engenharia de software e comunicação.">
   <meta property="og:url" content="https://emannuel.tech/">
   <meta property="og:image" content="https://emannuel.tech/shared/logo.svg">
   <link rel="canonical" href="https://emannuel.tech/">
@@ -39,6 +39,7 @@
       <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
       <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
       <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
       <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
@@ -52,6 +53,7 @@
   </svg>
 
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <canvas class="chuva" aria-hidden="true"></canvas>
   <div class="malha" aria-hidden="true"></div>
 
   <header class="topbar" id="topo">
@@ -105,9 +107,9 @@
             <span class="hero__line hero__line--outline">Márdyan</span>
           </h1>
           <p class="hero__role">Engenharia de software <span>&amp;</span> comunicação</p>
-          <p class="hero__lead">Sites, sistemas sob medida e agentes de IA para quem quer <strong>tecnologia que funciona pra todo mundo</strong>.</p>
+          <p class="hero__lead">Crio sites, sistemas de gestão e automações para empresas que querem <strong>vender mais e perder menos tempo</strong> com tarefas manuais.</p>
           <div class="hero__cta">
-            <a class="btn" href="#monte">Monte seu projeto <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn" href="#monte">Pedir orçamento <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
           </div>
           <ul class="hero__redes" aria-label="Redes sociais">
@@ -118,88 +120,79 @@
         </div>
 
         <div class="hero__art">
+          <div class="orbitas" aria-hidden="true"><i></i><i></i><i></i></div>
           <picture><source srcset="assets/emannuel.webp" type="image/webp"><img src="assets/emannuel.png" alt="Emannuel Márdyan" width="384" height="480" decoding="async" fetchpriority="high"></picture>
         </div>
       </div>
     </section>
 
     <!-- LETREIRO -->
-    <div class="band"><div class="marquee" aria-label="Manifesto">
+    <div class="band"><div class="marquee" aria-label="Serviços">
       <div class="marquee__track">
         <ul class="marquee__group">
-          <li>Autenticidade não se copia</li><li class="dot" aria-hidden="true"></li>
-          <li>Visão. Execução. Resultado.</li><li class="dot" aria-hidden="true"></li>
-          <li>Tecnologia que funciona pra todo mundo</li><li class="dot" aria-hidden="true"></li>
-          <li>Comece. Depois, evolua.</li><li class="dot" aria-hidden="true"></li>
+          <li>Sites</li><li class="dot" aria-hidden="true"></li>
+          <li>Sistemas de gestão</li><li class="dot" aria-hidden="true"></li>
+          <li>Automação com IA</li><li class="dot" aria-hidden="true"></li>
+          <li>Identidade visual</li><li class="dot" aria-hidden="true"></li>
+          <li>Campanhas</li><li class="dot" aria-hidden="true"></li>
+          <li>Foto e vídeo</li><li class="dot" aria-hidden="true"></li>
         </ul>
         <ul class="marquee__group" aria-hidden="true">
-          <li>Autenticidade não se copia</li><li class="dot"></li>
-          <li>Visão. Execução. Resultado.</li><li class="dot"></li>
-          <li>Tecnologia que funciona pra todo mundo</li><li class="dot"></li>
-          <li>Comece. Depois, evolua.</li><li class="dot"></li>
+          <li>Sites</li><li class="dot"></li>
+          <li>Sistemas de gestão</li><li class="dot"></li>
+          <li>Automação com IA</li><li class="dot"></li>
+          <li>Identidade visual</li><li class="dot"></li>
+          <li>Campanhas</li><li class="dot"></li>
+          <li>Foto e vídeo</li><li class="dot"></li>
         </ul>
       </div>
     </div></div>
 
     <!-- SOBRE -->
     <section class="section about" id="sobre" aria-labelledby="sobre-title">
-      <div class="about__photo reveal">
-        <div class="photo" data-photo>
-          <picture><source srcset="assets/emannuel.webp" type="image/webp"><img src="assets/emannuel.png" alt="Emannuel Márdyan" width="384" height="480" loading="lazy" decoding="async"></picture>
-          <div class="photo__fallback" aria-hidden="true">
-            <svg class="photo__mark"><use href="#i-em"/></svg>
-            <span>Digital creator</span>
-          </div>
-        </div>
-        <p class="about__badge"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Serra da Ibiapaba</p>
+      <div class="about__head">
+        <p class="eyebrow reveal">Sobre</p>
+        <h2 class="title reveal" id="sobre-title">Código e comunicação <span class="green">na mesma pessoa.</span></h2>
       </div>
       <div class="about__text">
-        <p class="eyebrow reveal">Quem sou eu?</p>
-        <h2 class="title reveal" id="sobre-title">Código de dia. Ideias até <span class="green">23:47</span>.</h2>
-        <p class="lead reveal">Sou o Emannuel: engenheiro de software e comunicador. Uno o rigor técnico de quem constrói sistemas com o olhar de quem sabe contar uma história — porque produto bom precisa funcionar e também precisa ser entendido.</p>
-        <div class="term reveal" role="group" aria-label="Terminal com apresentação">
-          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>~/emannuel</span></div>
-          <pre class="term__body" data-term><code>$ whoami
-emannuel márdyan — eng. de software &amp; comunicação
-$ cat foco.txt
-sites · sistemas sob medida · agentes de ia · comunicação
-$ uptime
-da serra da ibiapaba para qualquer lugar
-$ ./principio
-autenticidade não se copia.</code></pre>
-        </div>
+        <p class="lead reveal">Sou Emannuel Márdyan, engenheiro de software em Tianguá, no Ceará. Desenvolvo o site ou o sistema e também a comunicação que faz ele ser visto. Você fala direto comigo, do primeiro contato ao suporte.</p>
+        <ul class="pilares">
+          <li class="reveal"><b>Atendimento direto</b><span>Sem intermediários: quem conversa com você é quem constrói.</span></li>
+          <li class="reveal"><b>Feito para o celular</b><span>Rápido, leve e pensado primeiro para a tela onde o seu cliente está.</span></li>
+          <li class="reveal"><b>Depois da entrega</b><span>Domínio, hospedagem, ajustes e melhorias continuam comigo.</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- SERVIÇOS -->
     <section class="section services" id="servicos" aria-labelledby="servicos-title">
       <header class="section__head">
-        <p class="eyebrow reveal">O que eu construo</p>
-        <h2 class="title reveal" id="servicos-title">Do primeiro pixel <span class="green">ao último deploy.</span></h2>
+        <p class="eyebrow reveal">Serviços</p>
+        <h2 class="title reveal" id="servicos-title">Do site ao sistema, <span class="green">sob medida.</span></h2>
       </header>
       <ul class="cards">
         <li class="card reveal">
           <svg class="card__icon" aria-hidden="true"><use href="#i-globe"/></svg>
           <h3>Sites</h3>
-          <p>Sites rápidos, bonitos e pensados primeiro para o celular. Presença que transmite quem você é — e converte.</p>
+          <p>Institucionais, landing pages e portfólios rápidos, feitos primeiro para o celular e prontos para o Google.</p>
           <ul class="card__tags"><li>Institucional</li><li>Landing page</li><li>Portfólio</li></ul>
         </li>
         <li class="card reveal">
           <svg class="card__icon" aria-hidden="true"><use href="#i-dashboard"/></svg>
           <h3>Sistemas sob medida</h3>
-          <p>Gestão, reservas, financeiro, painéis. Software do jeito que o seu negócio funciona, não o contrário.</p>
+          <p>Reservas, financeiro, cadastros e painéis administrativos no formato da sua operação.</p>
           <ul class="card__tags"><li>Web apps</li><li>Painéis</li><li>Integrações</li></ul>
         </li>
         <li class="card reveal">
           <svg class="card__icon" aria-hidden="true"><use href="#i-bot"/></svg>
-          <h3>Agentes de IA</h3>
-          <p>Escritórios de agentes que atendem, organizam e automatizam tarefas repetitivas — trabalhando enquanto você descansa.</p>
+          <h3>Automação e IA</h3>
+          <p>Atendimento no WhatsApp, respostas automáticas e rotinas repetitivas resolvidas sem trabalho manual.</p>
           <ul class="card__tags"><li>Atendimento</li><li>Automação</li><li>WhatsApp</li></ul>
         </li>
         <li class="card reveal">
           <svg class="card__icon" aria-hidden="true"><use href="#i-megaphone"/></svg>
           <h3>Marketing e conteúdo</h3>
-          <p>Estratégias de marketing e campanhas, captação de fotos e vídeos e design de marcas e produtos — do planejamento à peça publicada.</p>
+          <p>Campanhas, captação de fotos e vídeos e design de marca para o seu negócio ser lembrado.</p>
           <ul class="card__tags"><li>Campanhas</li><li>Foto e vídeo</li><li>Design de marca</li></ul>
         </li>
       </ul>
@@ -209,37 +202,43 @@ autenticidade não se copia.</code></pre>
     <section class="section projects" id="projetos" aria-labelledby="projetos-title">
       <header class="section__head">
         <p class="eyebrow reveal">Projetos</p>
-        <h2 class="title reveal" id="projetos-title">Visão. Execução. <span class="green">Resultado.</span></h2>
+        <h2 class="title reveal" id="projetos-title">Trabalhos <span class="green">no ar.</span></h2>
+        <p class="section__lead reveal">Sistemas, sites e páginas publicados para clientes e projetos próprios. Toque em um card para visitar.</p>
       </header>
       <ul class="projects__list" data-projects></ul>
+      <div class="codigo">
+        <h3 class="codigo__titulo reveal">Código aberto</h3>
+        <ul class="repos" data-repos></ul>
+        <a class="projects__more reveal" href="https://github.com/iamnothuman7" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg> Ver tudo no GitHub <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+      </div>
     </section>
 
     <!-- PROCESSO -->
     <section class="section process" id="processo" aria-labelledby="processo-title">
       <header class="section__head">
-        <p class="eyebrow reveal">Como trabalho</p>
-        <h2 class="title reveal" id="processo-title">Comece. <span class="green">Depois, evolua.</span></h2>
+        <p class="eyebrow reveal">Processo</p>
+        <h2 class="title reveal" id="processo-title">Como funciona <span class="green">na prática.</span></h2>
       </header>
       <ol class="steps" data-steps>
         <li class="step reveal">
           <svg class="step__icon" aria-hidden="true"><use href="#i-search"/></svg>
-          <h3>Diagnóstico</h3>
-          <p>Entendo o seu negócio, o problema real e o que é sucesso para você.</p>
+          <h3>Conversa</h3>
+          <p>Você conta o que precisa. Eu entendo o negócio e defino escopo, prazo e valor.</p>
         </li>
         <li class="step reveal">
           <svg class="step__icon" aria-hidden="true"><use href="#i-layers"/></svg>
-          <h3>Protótipo</h3>
-          <p>Você vê e toca a solução antes de ela existir. Ajustes custam pouco aqui.</p>
+          <h3>Proposta</h3>
+          <p>Proposta por escrito e uma prévia visual antes de começar a construir.</p>
         </li>
         <li class="step reveal">
           <svg class="step__icon" aria-hidden="true"><use href="#i-code"/></svg>
-          <h3>Construção</h3>
-          <p>Código limpo, entregas curtas e você acompanhando cada avanço.</p>
+          <h3>Desenvolvimento</h3>
+          <p>Entregas por etapas, com você acompanhando e aprovando cada uma.</p>
         </li>
         <li class="step reveal">
           <svg class="step__icon" aria-hidden="true"><use href="#i-trending"/></svg>
-          <h3>Evolução</h3>
-          <p>No ar não é o fim. Medimos, melhoramos e crescemos juntos.</p>
+          <h3>No ar e suporte</h3>
+          <p>Publico, configuro o domínio e sigo com ajustes e melhorias.</p>
         </li>
       </ol>
     </section>
@@ -247,8 +246,8 @@ autenticidade não se copia.</code></pre>
     <!-- CONFIGURADOR -->
     <section class="section builder" id="monte" aria-labelledby="monte-title">
       <header class="section__head">
-        <p class="eyebrow reveal">Monte seu projeto</p>
-        <h2 class="title reveal" id="monte-title">Em 30 segundos, <span class="green">sua ideia vira briefing.</span></h2>
+        <p class="eyebrow reveal">Orçamento</p>
+        <h2 class="title reveal" id="monte-title">Monte o pedido <span class="green">e envie no WhatsApp.</span></h2>
       </header>
       <div class="builder__wrap">
         <form class="builder__form" data-builder novalidate>
@@ -257,8 +256,8 @@ autenticidade não se copia.</code></pre>
             <div class="chips">
               <label class="chip"><input type="radio" name="tipo" value="um site" checked><span>Site</span></label>
               <label class="chip"><input type="radio" name="tipo" value="um sistema sob medida"><span>Sistema</span></label>
-              <label class="chip"><input type="radio" name="tipo" value="um agente de IA / automação"><span>Agente de IA</span></label>
-              <label class="chip"><input type="radio" name="tipo" value="um projeto de comunicação"><span>Comunicação</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="uma automação com IA"><span>Automação</span></label>
+              <label class="chip"><input type="radio" name="tipo" value="marketing e conteúdo"><span>Marketing</span></label>
             </div>
           </fieldset>
           <fieldset class="field">
@@ -277,7 +276,7 @@ autenticidade não se copia.</code></pre>
           <fieldset class="field">
             <legend>Prazo</legend>
             <div class="chips">
-              <label class="chip"><input type="radio" name="prazo" value="pra ontem"><span>Pra ontem</span></label>
+              <label class="chip"><input type="radio" name="prazo" value="urgente"><span>Urgente</span></label>
               <label class="chip"><input type="radio" name="prazo" value="até 30 dias" checked><span>Até 30 dias</span></label>
               <label class="chip"><input type="radio" name="prazo" value="de 1 a 3 meses"><span>1 a 3 meses</span></label>
               <label class="chip"><input type="radio" name="prazo" value="sem pressa"><span>Sem pressa</span></label>
@@ -306,7 +305,7 @@ autenticidade não se copia.</code></pre>
   <!-- CONTATO / RODAPÉ -->
   <footer class="footer" id="contato" aria-labelledby="contato-title">
     <h2 class="footer__title" id="contato-title"><span>Bora</span> <span class="green">construir?</span></h2>
-    <p class="footer__lead">Uma conversa rápida já resolve metade do caminho.</p>
+    <p class="footer__lead">Me chama no WhatsApp e conta o que você precisa.</p>
     <div class="footer__links">
       <a class="btn" href="https://wa.me/5588992745456" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-message"/></svg> WhatsApp</a>
       <a class="btn btn--ghost" href="https://instagram.com/emannuel.dev" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg> @emannuel.dev</a>
