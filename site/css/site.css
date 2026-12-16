@@ -58,9 +58,8 @@ ul, ol { padding: 0; list-style: none; }
   border-color: var(--em-line);
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
-.brand__mark { width: 40px; height: 25px; }
-.brand__name { font: 400 20px/1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
-.brand__name span { color: var(--em-green); }
+.brand__mark { width: 42px; height: 28px; }
+.brand__name { font: 400 15px/1.02 var(--f-marca); color: var(--em-white); }
 .nav { display: none; }
 .menu-btn, .menu-close {
   display: inline-grid; place-items: center; width: 48px; height: 48px;
@@ -222,7 +221,8 @@ ul, ol { padding: 0; list-style: none; }
   border: 1px solid var(--em-line);
   box-shadow: 0 30px 80px -30px rgba(18, 240, 28, .35);
 }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; opacity: 0; transition: opacity .6s; }
+.photo picture { display: contents; }
 .photo.has-img img { opacity: 1; }
 .photo.has-img .photo__fallback { opacity: 0; }
 .photo__fallback {
@@ -231,7 +231,7 @@ ul, ol { padding: 0; list-style: none; }
   background-image: linear-gradient(var(--em-line) 1px, transparent 1px), linear-gradient(90deg, var(--em-line) 1px, transparent 1px);
   background-size: 32px 32px;
 }
-.photo__mark { width: 52%; height: auto; aspect-ratio: 128 / 80; filter: drop-shadow(0 0 26px rgba(18, 240, 28, .55)); }
+.photo__mark { width: 52%; height: auto; aspect-ratio: 182 / 121; filter: drop-shadow(0 0 26px rgba(18, 240, 28, .55)); }
 .photo__fallback span { font: 600 15px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .3em; color: var(--em-mist); }
 .about__badge {
   position: absolute; left: 16px; bottom: 16px;

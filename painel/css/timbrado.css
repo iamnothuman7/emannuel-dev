@@ -1,6 +1,6 @@
 /* Timbrado A4 — Emannuel Márdyan. Mesma marcação na tela (prévia) e na impressão (PDF). */
 .folha {
-  --papel: #ffffff; --tinta: #0c1510; --cinza: #5d6b62; --linha: #dfe7e1; --verde: #00802a; --verde-escuro: #0b2414;
+  --papel: #ffffff; --tinta: #0c1510; --cinza: #5d6b62; --linha: #dfe7e1; --verde: #02872a; --verde-escuro: #0b2414;
   position: relative; width: 210mm; min-height: 297mm; margin: 0 auto; background: var(--papel); color: var(--tinta);
   font: 400 10.5pt/1.6 var(--f-body); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6);
   -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden;

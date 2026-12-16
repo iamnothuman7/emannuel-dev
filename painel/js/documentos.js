@@ -5,7 +5,7 @@ const Doc = (() => {
   const vazio = '__________________';
 
   const logoPapel = `
-    <svg class="timbre-logo" viewBox="0 0 122 80" aria-hidden="true"><g fill="#00862c"><rect x="0" y="0" width="13" height="80"/><rect x="0" y="0" width="38" height="13"/><rect x="0" y="33.5" width="29" height="13"/><rect x="0" y="67" width="38" height="13"/><polygon points="56,68 65,74 88,48 81,41"/></g><g fill="#07130b"><polygon points="33,20 46,20 70,50 63,60 33,34"/><polygon points="63,60 70,50 100,4 122,0 122,80 109,80 109,28 73,64"/></g></svg>`;
+    <svg class="timbre-logo" viewBox="0 0 182 121" aria-hidden="true"><polygon fill="#02872a" points="0,0 96,0 77,19 19,19 19,38 56,38 56,56 19,56 19,85 88,85 88,103 0,103"/><polygon fill="#02872a" points="151,57 151,79 124,106 113,95"/><polygon fill="#07130b" points="65,38 75,38 102,64 162,1 181,1 181,101 162,120 161,32 106,87 80,63 78,64 78,78 65,78"/></svg>`;
 
   function qualificacaoEmpresa(e) {
     const doc = e.documento ? `${e.tipoDocumento === 'CNPJ' ? 'pessoa jurídica inscrita no CNPJ' : 'inscrito no CPF'} sob o nº ${e.documento}` : `inscrito no ${e.tipoDocumento || 'CPF'} sob o nº ${vazio}`;
