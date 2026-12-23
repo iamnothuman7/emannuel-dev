@@ -56,6 +56,9 @@
 .mk-faltas ul { list-style: none; margin: 0 0 16px; padding: 0; } .mk-faltas li { display: flex; align-items: center; border-bottom: 1px solid var(--em-line); } .mk-faltas li label { flex: 1; display: flex; align-items: center; gap: 13px; min-height: 58px; font-weight: 600; cursor: pointer; } .mk-faltas li input { width: 24px; height: 24px; flex: none; accent-color: var(--em-green); } .mk-faltas small { display: block; font-size: 13px; color: var(--em-mist); } .mk-faltas .mk-ja { color: #ffd27a; font-weight: 800; } .mk-feito label > span { text-decoration: line-through; color: var(--em-fog); }
 .mk-faltas form { display: grid; gap: 10px; align-items: end; }
 
+.mk-nolink { flex: none; min-height: 44px; padding: 0 12px; border: 1px solid var(--em-line); border-radius: 12px; background: none; color: var(--em-mist); font-weight: 700; font-size: 14px; cursor: pointer; } .mk-nolink[aria-pressed=true] { border-color: var(--em-green); color: var(--em-green-soft); background: rgba(18, 240, 28, .08); }
+.mk-linkacoes { display: grid; gap: 2px; margin-top: 8px; } .mk-linkacoes label, .mk-linkacoes a { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; } .mk-linkacoes input { width: 20px; height: 20px; accent-color: var(--em-green); }
+
 @media (min-width: 600px) {
   .mk-barra { grid-template-columns: 1fr auto; align-items: center; border-bottom: 1px solid var(--em-line); } .mk-abas { border: 0; } .mk-abas a { flex: none; padding: 0 16px; margin: 0; }
   .mk-prox { grid-template-columns: auto minmax(0, 1fr) auto; } .mk-prox .btn { grid-column: auto; } .mk-prox > div:first-child { grid-column: 1 / 3; }

@@ -47,7 +47,28 @@ const Marketing = (() => {
   }
   const ligarPerfis = (area, fn) => $$('[data-perfil]', area).forEach((b) => { b.onclick = () => { perfil = b.dataset.perfil; fn(); }; });
   const botaoNovo = `<button class="btn btn--primario" type="button" data-acao="novo">${icone('plus')}<span>Conteúdo</span></button>`;
-  const ligarNovo = () => { $('#topo-acoes').onclick = (ev) => { if (ev.target.closest('[data-acao=novo]')) novo(); }; };
+  const botaoLink = `<button class="btn btn--claro" type="button" data-acao="link" aria-label="Link para acompanhar">${icone('globe')}<span>Link</span></button>`;
+  const ligarNovo = () => { $('#topo-acoes').onclick = (ev) => { if (ev.target.closest('[data-acao=novo]')) novo(); if (ev.target.closest('[data-acao=link]')) abrirLink(); }; };
+
+  // Link público, só leitura, para os perfis acompanharem
+  const abrirLink = tenta(async () => {
+    let l = await api('marketing/link');
+    const muda = async (acao) => { l = await api('marketing/link', { method: 'POST', body: { acao } }); };
+    const endereco = () => `${location.origin}/acompanhar/${l.codigo}`;
+    if (!l.ligado) {
+      if (!(await dialogo({ titulo: 'Link para acompanhar', confirmar: 'Ligar o link', corpo: '<p class="dialogo__texto">Quem tiver o link vê a agenda, as artes, os vídeos, os roteiros e as legendas de todos os perfis, sem senha. Não vê as suas observações e não muda nada.</p>' }))) return;
+      await muda('ligar'); aviso('Link ligado.');
+    }
+    const fd = await dialogo({ titulo: 'Link para acompanhar', confirmar: 'Copiar link', corpo: `${campo('Endereço', `<input id="mk-url" readonly value="${esc(endereco())}">`)}
+      <p class="dialogo__texto">Só para ver e baixar. As suas observações não aparecem. Uma pendência só aparece se você marcar “No link”.</p>
+      <div class="mk-linkacoes"><a class="link" href="${esc(endereco())}" target="_blank" rel="noopener">Abrir a página</a>
+      <label><input type="radio" name="acao" value="" checked> Copiar este endereço</label><label><input type="radio" name="acao" value="trocar"> Criar outro endereço e cortar este</label><label><input type="radio" name="acao" value="desligar"> Desligar o link</label></div>`,
+    aoAbrir: (d) => { const b = $('#dialogo-rodape .btn:last-child'); $$('[name=acao]', d).forEach((r) => { r.onchange = () => { b.textContent = { trocar: 'Criar outro', desligar: 'Desligar' }[r.value] || 'Copiar link'; }; }); } });
+    if (!fd) return; const acao = fd.get('acao');
+    if (acao) await muda(acao);
+    if (acao === 'desligar') { aviso('Link desligado.'); return; }
+    try { await navigator.clipboard.writeText(endereco()); aviso(acao ? 'Endereço novo copiado.' : 'Link copiado.'); } catch { aviso('Não deu para copiar sozinho. Abra de novo e copie o endereço.', 'erro'); }
+  });
 
   // ------------------------------------------------------------ agenda
   function cartao(it) {
@@ -214,11 +235,12 @@ const Marketing = (() => {
   function desenharPendencias(area) {
     const h0 = hojeISO(); const dia = (p) => `${DIAS[diaSem(p)]}, ${num(p)} de ${mes(p)}`;
     area.innerHTML = `${barra('pendencias')}<div class="mk-faltas">${D.perfis.filter((p) => !perfil || p.id === perfil).map((p) => `<section><h2>${marca(p.id)}${esc(p.nome)}</h2>
-      <ul>${D.pendencias.filter((x) => x.perfil === p.id).map((x) => `<li class="${x.feito ? 'mk-feito' : ''}"><label><input type="checkbox" data-pend="${x.id}"${x.feito ? ' checked' : ''}><span>${esc(x.texto)}${x.prazo ? `<small class="${!x.feito && x.prazo <= h0 ? 'mk-ja' : ''}">${!x.feito && x.prazo < h0 ? 'Atrasado, era para' : 'Até'} ${dia(x.prazo)}</small>` : ''}</span></label>${x.feito ? `<button class="btn-icone btn-icone--perigo" type="button" data-apagar="${x.id}" aria-label="Apagar ${esc(x.texto)}">${icone('trash')}</button>` : ''}</li>`).join('') || '<li class="vazio-curto">Nada pendente.</li>'}</ul>
+      <ul>${D.pendencias.filter((x) => x.perfil === p.id).map((x) => `<li class="${x.feito ? 'mk-feito' : ''}"><label><input type="checkbox" data-pend="${x.id}"${x.feito ? ' checked' : ''}><span>${esc(x.texto)}${x.prazo ? `<small class="${!x.feito && x.prazo <= h0 ? 'mk-ja' : ''}">${!x.feito && x.prazo < h0 ? 'Atrasado, era para' : 'Até'} ${dia(x.prazo)}</small>` : ''}</span></label>${x.feito ? '' : `<button class="mk-nolink" type="button" data-visivel="${x.id}" aria-pressed="${Boolean(x.visivel)}" title="Mostrar no link de acompanhamento">No link</button>`}${x.feito ? `<button class="btn-icone btn-icone--perigo" type="button" data-apagar="${x.id}" aria-label="Apagar ${esc(x.texto)}">${icone('trash')}</button>` : ''}</li>`).join('') || '<li class="vazio-curto">Nada pendente.</li>'}</ul>
       <form data-novo-de="${esc(p.id)}">${campo('O que falta', '<input name="texto" required maxlength="300">')}${campo('Prazo', '<input type="date" name="prazo">')}<button class="btn btn--claro">Adicionar</button></form></section>`).join('')}</div>`;
     ligarPerfis(area, () => desenharPendencias(area));
     const muda = async (c, o) => { D.pendencias = await api(`marketing/pendencia${c}`, o); desenharPendencias(area); };
     $$('[data-pend]', area).forEach((i) => { i.onchange = tenta(() => muda(`/${i.dataset.pend}`, { method: 'PUT', body: { feito: i.checked } })); });
+    $$('[data-visivel]', area).forEach((b) => { b.onclick = tenta(() => muda(`/${b.dataset.visivel}`, { method: 'PUT', body: { visivel: b.getAttribute('aria-pressed') !== 'true' } })); });
     $$('[data-apagar]', area).forEach((b) => { b.onclick = tenta(() => muda(`/${b.dataset.apagar}`, { method: 'DELETE' })); });
     $$('[data-novo-de]', area).forEach((f) => { f.onsubmit = tenta((ev) => { ev.preventDefault(); return muda('', { method: 'POST', body: { perfil: f.dataset.novoDe, ...Object.fromEntries(new FormData(f)) } }); }); });
   }
@@ -228,7 +250,7 @@ const Marketing = (() => {
     ctx = c; await gravarLegenda();
     D = await api('marketing/dados');
     const area = ctx.novaArea(ctx.vez); // cancela se o usuário já saiu desta tela
-    ctx.topo('Marketing', 'Conteúdos dos perfis', botaoNovo); ligarNovo();
+    ctx.topo('Marketing', 'Conteúdos dos perfis', botaoLink + botaoNovo); ligarNovo();
     if (!D.perfis.length) { area.innerHTML = `<div class="vazio">${icone('megaphone')}<p>Nenhum perfil cadastrado ainda.</p></div>`; $('#topo-acoes').innerHTML = ''; return; }
     if (partes[0] === 'conteudo') { const it = D.itens.find((i) => i.id === Number(partes[1])); if (!it) throw new Error('Esse conteúdo não está mais na agenda.'); desenharItem(area, it); }
     else if (partes[0] === 'arquivos') await desenharArquivos(area, partes.slice(1).map(decodeURIComponent).join('/') || perfil);

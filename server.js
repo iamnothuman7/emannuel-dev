@@ -437,6 +437,18 @@ const servidor = http.createServer(async (req, res) => {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       return servirArquivo(req, res, path.join(RAIZ, 'painel'), p.slice('/painel/'.length) || 'index.html', { csp: CSP_PAINEL });
     }
+    if (p.startsWith('/acompanhar/')) {
+      // Página de acompanhamento: código no endereço, sem login, só leitura e fora dos buscadores.
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive'); res.setHeader('Referrer-Policy', 'no-referrer');
+      const base = path.join(RAIZ, 'acompanhar'); const [codigo, ...resto] = p.slice('/acompanhar/'.length).split('/').filter(Boolean);
+      if (!resto.length && ['pagina.css', 'pagina.js'].includes(codigo)) return servirArquivo(req, res, base, codigo);
+      if (!codigo || !marketing.codigoConfere(codigo)) {
+        res.writeHead(404, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP_PAINEL });
+        return res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(path.join(base, 'desligado.html')));
+      }
+      if (resto.length) return await marketing.rotasPublicas(req, res, url, resto, { json });
+      return servirArquivo(req, res, base, 'index.html', { csp: CSP_PAINEL });
+    }
     if (p.startsWith('/shared/')) return servirArquivo(req, res, path.join(RAIZ, 'shared'), p.slice('/shared/'.length));
     return servirArquivo(req, res, path.join(RAIZ, 'site'), p.slice(1) || 'index.html');
   } catch (e) {
