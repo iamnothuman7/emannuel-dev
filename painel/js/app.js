@@ -11,6 +11,7 @@
   const NAV = [
     { rota: 'inicio', nome: 'Início', icone: 'home' },
     { rota: 'financeiro', nome: 'Financeiro', icone: 'wallet' },
+    { rota: 'marketing', nome: 'Marketing', icone: 'megaphone' },
     { rota: 'propostas', nome: 'Propostas', icone: 'file-text' },
     { rota: 'contratos', nome: 'Contratos', icone: 'signature' },
     { rota: 'projetos', nome: 'Projetos', icone: 'kanban' },
@@ -155,6 +156,7 @@
         case 'financeiro': await telaFinanceiro(); break;
         case 'propostas': partes[1] ? await telaProposta(partes[1], q) : await telaPropostas(); break;
         case 'contratos': partes[1] ? await telaContrato(partes[1], q) : await telaContratos(); break;
+        case 'marketing': await Marketing.tela({ topo, novaArea: limparOuvintes, vez: seq }, partes.slice(1)); break;
         case 'projetos': await telaProjetos(); break;
         case 'clientes': await telaClientes(); break;
         case 'configuracoes': await telaConfig(); break;

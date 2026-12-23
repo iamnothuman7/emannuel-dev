@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { db, getConfig, setConfig } = require('./lib/db');
 const auth = require('./lib/auth');
+const marketing = require('./lib/marketing');
 
 const PORT = Number(process.env.PORT) || 5180;
 const HOST = process.env.HOST || '127.0.0.1';
@@ -23,7 +24,7 @@ const MIME = {
 const CSP_PAINEL = [
   "default-src 'self'", "script-src 'self'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: blob:",
+  "font-src 'self' https://fonts.gstatic.com", "img-src 'self' data: blob:", "media-src 'self' blob:",
   "connect-src 'self'", "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'",
 ].join('; ');
 
@@ -393,9 +394,11 @@ async function api(req, res, url) {
     if (metodo === 'GET') return json(res, 200, getConfig('modelos', null));
     if (metodo === 'PUT') { const corpo = await lerCorpo(req); setConfig('modelos', corpo); return json(res, 200, corpo); }
   }
+  if (rota[0] === 'marketing') return await marketing.rotas(req, res, url, rota.slice(1), { json, lerCorpo });
   if (rota[0] === 'backup' && metodo === 'GET') {
     const dump = { gerado_em: new Date().toISOString(), empresa: empresa(), modelos: getConfig('modelos', null) };
     for (const t of Object.keys(RECURSOS)) dump[t] = db.prepare(`SELECT * FROM ${t}`).all();
+    Object.assign(dump, marketing.copia());
     res.setHeader('Content-Disposition', `attachment; filename="backup-emannuel-${hoje()}.json"`);
     return json(res, 200, dump);
   }
