@@ -29,7 +29,6 @@
     receita: ['Sites', 'Sistemas', 'Manutenção mensal', 'Comunicação', 'Agentes de IA', 'Consultoria', 'Outras receitas'],
     despesa: ['Servidores e hospedagem', 'Domínios', 'Softwares e assinaturas', 'Equipamentos', 'Impostos e taxas', 'Marketing', 'Educação', 'Transporte', 'Alimentação', 'Pessoal', 'Outras despesas'],
   };
-  const FORMAS = ['PIX', 'Transferência', 'Boleto', 'Cartão de crédito', 'Cartão de débito', 'Dinheiro'];
   const PACOTES = [
     { descricao: 'Site institucional', detalhe: 'Design exclusivo, responsivo, até 6 seções, SEO básico e publicação' },
     { descricao: 'Landing page de conversão', detalhe: 'Página única focada em captação, integração com WhatsApp e métricas' },
@@ -39,7 +38,7 @@
     { descricao: 'Comunicação digital', detalhe: 'Planejamento de conteúdo, artes e gestão de perfis' },
   ];
 
-  const estado = { empresa: null, modelos: null, clientes: [], projetos: [], mesFin: hojeISO().slice(0, 7), filtroFin: 'todos' };
+  const estado = { empresa: null, modelos: null, clientes: [], projetos: [] };
 
   // ================================================================ sessão
   async function iniciar() {
@@ -153,7 +152,7 @@
     try {
       switch (base) {
         case 'inicio': await telaInicio(); break;
-        case 'financeiro': await telaFinanceiro(); break;
+        case 'financeiro': { const vez = seq; await Financas.tela(partes[1], () => { if (vez !== seq) throw new Cancelado(); }); break; }
         case 'propostas': partes[1] ? await telaProposta(partes[1], q) : await telaPropostas(); break;
         case 'contratos': partes[1] ? await telaContrato(partes[1], q) : await telaContratos(); break;
         case 'marketing': await Marketing.tela({ topo, novaArea: limparOuvintes, vez: seq }, partes.slice(1)); break;
@@ -215,7 +214,7 @@
         <article class="kpi kpi--destaque">
           <p class="kpi__rotulo">Saldo em caixa</p>
           <p class="kpi__valor">${moeda(r.saldo)}</p>
-          <p class="kpi__nota">Tudo que entrou menos tudo que saiu</p>
+          <p class="kpi__nota">Pessoal ${moeda(r.saldos.pessoal)}, trabalho ${moeda(r.saldos.trabalho)}</p>
         </article>
         <article class="kpi">
           <p class="kpi__rotulo">${icone('arrow-up-right', 'verde')}Entradas em ${U.MESES[Number(r.mes.slice(5)) - 1]}</p>
@@ -269,7 +268,7 @@
               <span class="ponto ponto--${l.tipo}"></span>
               <div><strong>${esc(l.descricao)}</strong><small>${data(l.vencimento)}${l.cliente_nome ? ' · ' + esc(l.cliente_nome) : ''}</small></div>
               <b class="${l.tipo === 'receita' ? 'pos' : 'neg'}">${l.tipo === 'despesa' ? '− ' : ''}${moeda(l.valor)}</b>
-              <button class="btn-icone btn-icone--ok" data-pagar="${l.id}" aria-label="Marcar ${esc(l.descricao)} como pago">${icone('check')}</button>
+              <button class="btn-icone btn-icone--ok" data-pagar="${l.id}" ${l.fatura ? `data-fatura="${l.cartao_id}" data-venc="${l.vencimento}"` : ''} aria-label="Marcar ${esc(l.descricao)} como pago">${icone('check')}</button>
             </li>`).join('')}</ul>` : '<p class="vazio-curto">Nada pendente. Respire.</p>'}
         </article>
         <article class="painel-card">
@@ -288,8 +287,8 @@
     ligar(area, async (ev) => {
       const pg = ev.target.closest('[data-pagar]');
       const ac = ev.target.closest('[data-acao]');
-      if (pg) { await api('lancamentos/' + pg.dataset.pagar, { method: 'PUT', body: { status: 'pago' } }); aviso('Marcado como pago.'); telaInicio(); }
-      if (ac && ac.dataset.acao === 'novo-lanc') { if (await formLancamento()) telaInicio(); }
+      if (pg) { if (pg.dataset.fatura) await api('financas/fatura', { method: 'POST', body: { cartao_id: Number(pg.dataset.fatura), vencimento: pg.dataset.venc } }); else await api('lancamentos/' + pg.dataset.pagar, { method: 'PUT', body: { status: 'pago' } }); aviso('Marcado como pago.'); telaInicio(); }
+      if (ac && ac.dataset.acao === 'novo-lanc') { if (await Financas.form()) telaInicio(); }
       if (ac && ac.dataset.acao === 'novo-cliente') { await formCliente(); }
     });
   }
@@ -303,148 +302,7 @@
     return novo;
   }
 
-  // ================================================================ FINANCEIRO
-  async function telaFinanceiro() {
-    const vez = seq;
-    const mes = estado.mesFin;
-    const lista = await api('lancamentos?mes=' + mes);
-    if (vez !== seq) throw new Cancelado();
-    topo('Financeiro', U.mesExtenso(mes), `
-      <button class="btn btn--fantasma" data-acao="csv">${icone('download')}<span class="so-largo">CSV</span></button>
-      <button class="btn btn--primario" data-acao="novo">${icone('plus')}<span>Lançamento</span></button>`);
-
-    const ativos = lista.filter((l) => l.status !== 'cancelado');
-    const soma = (f) => ativos.filter(f).reduce((s, l) => s + l.valor, 0);
-    const entradas = soma((l) => l.tipo === 'receita' && l.status === 'pago');
-    const saidas = soma((l) => l.tipo === 'despesa' && l.status === 'pago');
-    const prevE = soma((l) => l.tipo === 'receita');
-    const prevS = soma((l) => l.tipo === 'despesa');
-    const hoje = hojeISO();
-
-    const filtros = { todos: () => true, receita: (l) => l.tipo === 'receita', despesa: (l) => l.tipo === 'despesa', pendente: (l) => l.status === 'pendente' };
-    const visiveis = lista.filter(filtros[estado.filtroFin]).sort((a, b) => a.vencimento.localeCompare(b.vencimento));
-
-    const area = limparOuvintes(vez);
-    area.innerHTML = `
-      <div class="mes-nav">
-        <button class="btn-icone" data-mes="-1" aria-label="Mês anterior">${icone('chevron-left')}</button>
-        <p>${U.mesExtenso(mes)}</p>
-        <button class="btn-icone" data-mes="1" aria-label="Próximo mês">${icone('chevron-right')}</button>
-        ${mes !== hoje.slice(0, 7) ? '<button class="btn btn--fantasma btn--mini" data-mes="0">Hoje</button>' : ''}
-      </div>
-      <section class="kpis kpis--fin">
-        <article class="kpi"><p class="kpi__rotulo">${icone('arrow-up-right', 'verde')}Entrou</p><p class="kpi__valor">${moeda(entradas)}</p><p class="kpi__nota">de ${moeda(prevE)} previstos</p></article>
-        <article class="kpi"><p class="kpi__rotulo">${icone('arrow-down-right', 'vermelho')}Saiu</p><p class="kpi__valor">${moeda(saidas)}</p><p class="kpi__nota">de ${moeda(prevS)} previstos</p></article>
-        <article class="kpi kpi--destaque"><p class="kpi__rotulo">Resultado do mês</p><p class="kpi__valor">${moeda(entradas - saidas)}</p><p class="kpi__nota">Previsto ${moeda(prevE - prevS)}</p></article>
-      </section>
-      <div class="filtros" role="tablist" aria-label="Filtrar lançamentos">
-        ${[['todos', 'Todos'], ['receita', 'Entradas'], ['despesa', 'Saídas'], ['pendente', 'Pendentes']].map(([k, r]) =>
-          `<button role="tab" aria-selected="${estado.filtroFin === k}" data-filtro="${k}">${r}</button>`).join('')}
-      </div>
-      ${visiveis.length ? `<ul class="linhas">${visiveis.map((l) => `
-        <li class="linha ${l.status === 'cancelado' ? 'linha--cancelada' : ''} ${l.status === 'pendente' && l.vencimento < hoje ? 'atrasado' : ''}">
-          <button class="linha__check ${l.status === 'pago' ? 'feito' : ''}" data-alternar="${l.id}" aria-label="${l.status === 'pago' ? 'Marcar como pendente' : 'Marcar como pago'}: ${esc(l.descricao)}">${icone('check')}</button>
-          <div class="linha__info" data-editar="${l.id}">
-            <strong>${esc(l.descricao)}</strong>
-            <small>${data(l.vencimento)}${l.categoria ? ' · ' + esc(l.categoria) : ''}${l.cliente_nome ? ' · ' + esc(l.cliente_nome) : ''}${l.status === 'pendente' && l.vencimento < hoje ? ' · <em>vencido</em>' : ''}</small>
-          </div>
-          <b class="linha__valor ${l.tipo === 'receita' ? 'pos' : 'neg'}">${l.tipo === 'despesa' ? '− ' : '+ '}${moeda(l.valor)}</b>
-          <div class="linha__acoes">
-            ${l.tipo === 'receita' && l.status === 'pago' ? `<button class="btn-icone" data-recibo="${l.id}" aria-label="Gerar recibo">${icone('receipt')}</button>` : ''}
-            <button class="btn-icone" data-editar="${l.id}" aria-label="Editar">${icone('pencil')}</button>
-            <button class="btn-icone btn-icone--perigo" data-excluir="${l.id}" aria-label="Excluir">${icone('trash')}</button>
-          </div>
-        </li>`).join('')}</ul>` : `<div class="vazio">${icone('wallet')}<p>Nenhum lançamento aqui.</p><button class="btn btn--primario" data-acao="novo">${icone('plus')}Adicionar</button></div>`}`;
-
-    const porId = (id) => lista.find((l) => l.id === Number(id));
-    ligar(area, async (ev) => {
-      const t = ev.target.closest('button, [data-editar]');
-      if (!t) return;
-      if (t.dataset.mes !== undefined) {
-        estado.mesFin = t.dataset.mes === '0' ? hojeISO().slice(0, 7) : U.somarMes(estado.mesFin, Number(t.dataset.mes));
-        return telaFinanceiro();
-      }
-      if (t.dataset.filtro) { estado.filtroFin = t.dataset.filtro; return telaFinanceiro(); }
-      if (t.dataset.acao === 'novo') { if (await formLancamento()) telaFinanceiro(); return; }
-      if (t.dataset.alternar) {
-        const l = porId(t.dataset.alternar);
-        await api('lancamentos/' + l.id, { method: 'PUT', body: { status: l.status === 'pago' ? 'pendente' : 'pago' } });
-        return telaFinanceiro();
-      }
-      if (t.dataset.editar) { if (await formLancamento(porId(t.dataset.editar))) telaFinanceiro(); return; }
-      if (t.dataset.excluir) {
-        const l = porId(t.dataset.excluir);
-        if (await confirmar('Excluir lançamento', `Excluir “${l.descricao}” (${moeda(l.valor)})? Isso não pode ser desfeito.`)) {
-          await api('lancamentos/' + l.id, { method: 'DELETE' }); aviso('Lançamento excluído.'); telaFinanceiro();
-        }
-        return;
-      }
-      if (t.dataset.recibo) {
-        const l = porId(t.dataset.recibo);
-        const { html, numero } = Doc.recibo(l, clientePorId(l.cliente_id), estado.empresa);
-        Doc.abrir(html, `${numero} - ${l.cliente_nome || 'Recibo'}`);
-      }
-    });
-    $('#topo-acoes').onclick = async (ev) => {
-      const b = ev.target.closest('[data-acao]'); if (!b) return;
-      if (b.dataset.acao === 'novo') { if (await formLancamento()) telaFinanceiro(); }
-      if (b.dataset.acao === 'csv') {
-        const cab = ['Tipo', 'Descrição', 'Categoria', 'Valor', 'Vencimento', 'Status', 'Pago em', 'Forma', 'Cliente'];
-        const linhas = lista.map((l) => [l.tipo, l.descricao, l.categoria, valorCampo(l.valor), data(l.vencimento), l.status, l.pago_em ? data(l.pago_em) : '', l.forma, l.cliente_nome || '']);
-        const csv = '﻿' + [cab, ...linhas].map((r) => r.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
-        U.baixar(`financeiro-${mes}.csv`, csv, 'text/csv;charset=utf-8');
-      }
-    };
-  }
-
   function ligar(area, fn) { area.addEventListener('click', (ev) => { fn(ev).catch((e) => { if (!(e instanceof Cancelado)) aviso(e.message, 'erro'); }); }); }
-
-  async function formLancamento(l = null, padrao = {}) {
-    const v = { tipo: 'receita', status: 'pendente', vencimento: hojeISO(), ...padrao, ...(l || {}) };
-    const novo = !l;
-    const fd = await dialogo({
-      titulo: novo ? 'Novo lançamento' : 'Editar lançamento',
-      corpo: `
-        <div class="segmento" role="radiogroup" aria-label="Tipo">
-          <label><input type="radio" name="tipo" value="receita" ${v.tipo === 'receita' ? 'checked' : ''}><span>${icone('arrow-up-right')}Entrada</span></label>
-          <label><input type="radio" name="tipo" value="despesa" ${v.tipo === 'despesa' ? 'checked' : ''}><span>${icone('arrow-down-right')}Saída</span></label>
-        </div>
-        ${campo('Descrição', `<input name="descricao" required maxlength="200" value="${esc(v.descricao || '')}" placeholder="Ex.: Site da Pousada Serra">`)}
-        <div class="linha-campos">
-          ${campo('Valor (R$)', `<input name="valor" inputmode="decimal" required value="${v.valor ? valorCampo(v.valor) : ''}" placeholder="0,00" data-moeda>`)}
-          ${campo('Vencimento', `<input type="date" name="vencimento" required value="${esc(v.vencimento)}">`)}
-        </div>
-        <div class="linha-campos">
-          ${campo('Situação', `<select name="status">${opcoes(Object.entries(ROTULOS.lancamentos), v.status)}</select>`)}
-          ${campo('Forma', `<select name="forma">${opcoes(FORMAS.map((f) => [f, f]), v.forma, '—')}</select>`)}
-        </div>
-        ${campo('Categoria', `<input name="categoria" list="lista-categorias" value="${esc(v.categoria || '')}" maxlength="80"><datalist id="lista-categorias"></datalist>`)}
-        <div class="linha-campos">
-          ${campo('Cliente', `<select name="cliente_id">${opcoesClientes(v.cliente_id)}</select>`)}
-          ${campo('Projeto', `<select name="projeto_id">${opcoesProjetos(v.projeto_id)}</select>`)}
-        </div>
-        ${novo ? campo('Repetir por quantos meses?', `<input type="number" name="parcelas" min="1" max="60" value="1">`, 'campo--curto') : ''}
-        ${campo('Observações', `<textarea name="observacoes" rows="2" maxlength="5000">${esc(v.observacoes || '')}</textarea>`)}`,
-      aoAbrir: (dlg) => {
-        const atualizarCategorias = () => {
-          const tipo = $('input[name=tipo]:checked', dlg).value;
-          $('#lista-categorias', dlg).innerHTML = CATEGORIAS[tipo].map((c) => `<option value="${esc(c)}">`).join('');
-        };
-        $$('input[name=tipo]', dlg).forEach((r) => r.addEventListener('change', atualizarCategorias));
-        atualizarCategorias();
-      },
-    });
-    if (!fd) return false;
-    const corpo = Object.fromEntries(fd);
-    corpo.valor = centavos(corpo.valor);
-    if (corpo.valor <= 0) { aviso('Informe um valor maior que zero.', 'erro'); return formLancamento(l, { ...corpo }); }
-    try {
-      if (novo) await api('lancamentos', { method: 'POST', body: corpo });
-      else await api('lancamentos/' + l.id, { method: 'PUT', body: corpo });
-      aviso(novo ? (Number(corpo.parcelas) > 1 ? `${corpo.parcelas} lançamentos criados.` : 'Lançamento criado.') : 'Lançamento atualizado.');
-      return true;
-    } catch (e) { aviso(e.message, 'erro'); return false; }
-  }
 
   // ================================================================ CLIENTES
   async function telaClientes() {
@@ -1156,5 +1014,11 @@ Esta proposta reúne o que entendi do seu momento e o caminho que sugiro para ch
     if (r) r.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   }, 15000);
 
+  Financas.iniciar({
+    topo, estado, Cancelado, novaArea: () => limparOuvintes(seq),
+    // redesenha a tela aberta sem pular para o topo
+    redesenhar: async () => { const y = window.scrollY; await Financas.tela(location.hash.split('/')[2], () => { if (!location.hash.startsWith('#/financeiro')) throw new Cancelado(); }); window.scrollTo(0, y); },
+    recibo: (l) => { const { html, numero } = Doc.recibo(l, clientePorId(l.cliente_id), estado.empresa); Doc.abrir(html, `${numero} - ${l.cliente_nome || 'Recibo'}`); },
+  });
   iniciar();
 })();
