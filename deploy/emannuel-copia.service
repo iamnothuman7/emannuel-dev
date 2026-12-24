@@ -1,0 +1,14 @@
+[Unit]
+Description=Cópia diária do painel (emannuel.tech)
+
+[Service]
+Type=oneshot
+ExecStart=/srv/emannuel/copia-diaria.sh
+Nice=15
+IOSchedulingClass=idle
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/emannuel/copias /srv/emannuel/dados
