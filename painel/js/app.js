@@ -48,7 +48,8 @@
     $('#abas-mais').addEventListener('click', () => menu(true));
     let st;
     try { st = await api('estado', { semRedirecionar: true }); } catch { st = { logado: false, acessoDefinido: true }; }
-    if (st.logado) entrarNoApp(); else mostrarLogin(st.acessoDefinido);
+    if (st.logado) await entrarNoApp().catch((e) => aviso(e.message, 'erro')); else mostrarLogin(st.acessoDefinido);
+    $('#abertura').hidden = true;
   }
 
   const lerConvite = () => (location.hash.match(/convite=([\w-]{20,})/) || [])[1] || '';
@@ -144,7 +145,7 @@
     const partes = caminho.split('/').filter(Boolean);
     const q = new URLSearchParams(consulta || '');
     const base = partes[0] || 'inicio';
-    seq += 1;
+    seq += 1; const daVez = seq;
     $$('#nav a, #abas a').forEach((a) => a.classList.toggle('ativo', a.dataset.rota === base));
     $('#abas-mais').classList.toggle('ativo', !NAV.slice(0, 4).some((n) => n.rota === base));
     document.body.classList.toggle('com-barra', false);
@@ -162,9 +163,10 @@
         default: location.hash = '#/inicio'; return;
       }
     } catch (e) {
-      if (e instanceof Cancelado) return;
+      if (e instanceof Cancelado || daVez !== seq) return; // já está em outra tela
       conteudo.innerHTML = `<div class="vazio">${icone('alert')}<p>${esc(e.message)}</p></div>`;
     }
+    if (daVez !== seq) return;
     conteudo.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }

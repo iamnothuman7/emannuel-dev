@@ -15,7 +15,7 @@ if [ ! -d "$DEST" ]; then
   chown -R root:root "$DEST"; chmod -R a+rX "$DEST"
 fi
 node --check "$DEST/server.js"
-for f in site/index.html painel/index.html shared/brand.css shared/logo.svg; do test -f "$DEST/$f" || { echo "faltando $f"; exit 1; }; done
+for f in site/index.html painel/index.html shared/brand.css shared/logo.svg painel/app.webmanifest shared/icones/apple-180.png; do test -f "$DEST/$f" || { echo "faltando $f"; exit 1; }; done
 ANTERIOR=$(readlink -f "$BASE/atual" 2>/dev/null || true)
 ln -sfn "$DEST" "$BASE/atual.novo" && mv -Tf "$BASE/atual.novo" "$BASE/atual"
 [ -n "$ANTERIOR" ] && [ "$ANTERIOR" != "$DEST" ] && echo "ln -sfn $ANTERIOR $BASE/atual && systemctl restart emannuel-tech" > "$BASE/rollback.txt"

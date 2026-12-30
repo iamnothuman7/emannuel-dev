@@ -1,4 +1,10 @@
 /* Aba Financeiro. Base para celular; amplia com min-width. */
+button.fin-antigas { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.fin-destino { font-size: 15px; color: var(--em-mist); } .fin-destino b { color: var(--em-green-soft); } .fin-aviso { color: var(--em-green-soft); }
+span.fin-abate { pointer-events: none; }
+.fin-lista { list-style: none; margin: 0; padding: 0; } .fin-lista li { border-top: 1px solid var(--em-line); } .fin-lista .fin-pago { padding: 8px 0; } .fin-lista .fin-pago input { flex: none; }
+.fin-lista .fin-pago span { flex: 1; min-width: 0; display: grid; overflow-wrap: anywhere; } .fin-lista small { color: var(--em-mist); font-weight: 500; font-size: 13px; } .fin-lista i { font-style: normal; } .fin-lista b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fin-fatura .sub { margin: 14px 0 0 -56px; } .fin-parte { margin: 12px 0 0 -56px; }
 .fin-barra { display: grid; gap: 12px; }
 .fin-esferas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .fin-esferas button { min-height: 48px; padding: 0 8px; border-radius: 12px; border: 1px solid var(--em-line); background: none; color: var(--em-mist); font-weight: 700; cursor: pointer; }
@@ -32,14 +38,14 @@ button.linha__info { background: none; border: 0; padding: 0; text-align: left; 
 
 .campo input.fin-valor { font: 400 30px/1.2 var(--f-display); min-height: 62px; }
 .fin-bloco, .fin-mais > div, .fin-mais > ul { display: grid; gap: 14px; } .fin-mais summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; color: var(--em-green-soft); cursor: pointer; } .fin-mais > ul { gap: 8px; }
-.fin-pago { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 700; cursor: pointer; } .fin-pago input { width: 24px; height: 24px; accent-color: var(--em-green); }
+.fin-pago { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 700; cursor: pointer; } .fin-pago input { color-scheme: dark; width: 24px; height: 24px; accent-color: var(--em-green); }
 .dialogo__corpo [data-so] .dica { margin-top: 6px; }
 
 @media (max-width: 599px) { .filtros { justify-content: space-between; } .filtros button { padding: 0 13px; } .kpis--fin .kpi--destaque .kpi__valor { font-size: 34px; } }
 @media (min-width: 600px) {
   .fin-barra { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; } .fin-esferas button { min-width: 96px; }
   .fin-fatura .linha { grid-template-columns: minmax(0, 1fr) auto auto; } .fin-fatura .linha__acoes { grid-column: auto; } .fin-dia { grid-row: auto; }
-  .fin-fatura ul { margin-left: 0; } .fin-cartoes { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .fin-fatura ul, .fin-fatura .sub, .fin-parte { margin-left: 0; } .fin-cartoes { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
   .fin-cats { flex-wrap: wrap; } .fin-largo { display: inline-grid; } .linha__acoes:not(:has(> :not(.fin-largo))) { display: flex; }
   .kpis.kpis--fin { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

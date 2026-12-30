@@ -304,6 +304,7 @@ const Doc = (() => {
     document.getElementById('previa-imprimir').focus({ preventScroll: true });
   }
   function fechar() {
+    if (document.getElementById('previa').hidden) return;
     document.getElementById('previa').hidden = true;
     document.body.classList.remove('imprimindo-previa');
     document.title = tituloOriginal;

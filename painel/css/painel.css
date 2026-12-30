@@ -133,6 +133,9 @@ code { font-family: var(--f-mono); font-size: .9em; color: var(--em-green-soft);
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; outline: none; max-width: 1320px;
 }
 
+.abertura { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--em-black); } .abertura img { width: 120px; height: auto; animation: pulsa 1.4s ease-in-out infinite; }
+@keyframes pulsa { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .abertura img { animation: none; } }
 .carregando { display: grid; place-items: center; min-height: 40vh; }
 .carregando span { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--em-line); border-top-color: var(--em-green); animation: gira .8s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }

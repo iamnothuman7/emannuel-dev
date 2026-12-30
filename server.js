@@ -90,7 +90,7 @@ function servirArquivo(req, res, base, rel, opcoes = {}) {
       const ext = path.extname(arquivo).toLowerCase();
       const h = { 'Content-Type': MIME[ext] || 'application/octet-stream' };
       // HTML/CSS/JS revalidam sempre (atualizações aparecem na hora); imagens e fontes ficam 1 dia.
-      h['Cache-Control'] = ['.html', '.css', '.js', '.json', '.svg'].includes(ext) ? 'no-cache' : 'public, max-age=86400';
+      h['Cache-Control'] = ['.html', '.css', '.js', '.json', '.svg', '.webmanifest'].includes(ext) ? 'no-cache' : 'public, max-age=86400';
       h['Last-Modified'] = st && !st.isDirectory() ? st.mtime.toUTCString() : new Date().toUTCString();
       if (opcoes.csp) h['Content-Security-Policy'] = opcoes.csp;
       res.writeHead(200, h);
@@ -231,58 +231,20 @@ function inserir(nome, dados) {
 
 function atualizar(nome, id, corpo) {
   const dados = normalizar(nome, corpo, true);
-  if (nome === 'lancamentos' && dados.status === 'pago' && !dados.pago_em) {
-    const atual = obter(nome, id);
-    if (atual && !atual.pago_em) dados.pago_em = hoje();
-  }
-  if (nome === 'lancamentos' && dados.status && dados.status !== 'pago') dados.pago_em = '';
-  if (nome === 'lancamentos') financas.antesDeMudar(id, dados);
+  if (nome === 'lancamentos') return financas.mudar(id, dados, corpo);
   const cols = Object.keys(dados);
   if (!cols.length) return obter(nome, id);
   const extra = ['propostas', 'contratos'].includes(nome) ? ", atualizado_em = datetime('now','localtime')" : '';
   db.prepare(`UPDATE ${nome} SET ${cols.map((c) => `${c} = ?`).join(', ')}${extra} WHERE id = ?`)
     .run(...cols.map((c) => dados[c]), id);
-  if (nome === 'lancamentos') financas.depoisDeMudar(id);
   return obter(nome, id);
 }
 
 // ---------------------------------------------------------------- painel: resumo
 function resumo(mes) {
   const m = /^\d{4}-\d{2}$/.test(mes || '') ? mes : hoje().slice(0, 7);
-  financas.garantir();
-  const dataRef = "COALESCE(NULLIF(pago_em,''), vencimento)";
-  const soma = (sql, ...a) => db.prepare(sql).get(...a).v || 0;
-
-  const receitasMes = soma(`SELECT SUM(valor) v FROM lancamentos WHERE tipo='receita' AND status='pago' AND par_id IS NULL AND substr(${dataRef},1,7)=?`, m);
-  const despesasMes = soma(`SELECT SUM(valor) v FROM lancamentos WHERE tipo='despesa' AND status='pago' AND par_id IS NULL AND substr(${dataRef},1,7)=?`, m);
-  const previstoReceitaMes = soma(`SELECT SUM(valor) v FROM lancamentos WHERE tipo='receita' AND status!='cancelado' AND par_id IS NULL AND substr(vencimento,1,7)=?`, m);
-  const previstoDespesaMes = soma(`SELECT SUM(valor) v FROM lancamentos WHERE tipo='despesa' AND status!='cancelado' AND par_id IS NULL AND substr(vencimento,1,7)=?`, m);
-  const aReceber = soma("SELECT SUM(valor) v FROM lancamentos WHERE tipo='receita' AND status='pendente' AND par_id IS NULL");
-  const aPagar = soma("SELECT SUM(valor) v FROM lancamentos WHERE tipo='despesa' AND status='pendente' AND par_id IS NULL");
-  const saldos = financas.saldos();
-  const vencidos = db.prepare("SELECT COUNT(*) n, SUM(valor) v FROM lancamentos WHERE tipo='receita' AND status='pendente' AND vencimento < ?").get(hoje());
-
-  const serie = [];
-  const [ay, am] = m.split('-').map(Number);
-  for (let i = 11; i >= 0; i--) {
-    const d = new Date(Date.UTC(ay, am - 1 - i, 1));
-    const chave = d.toISOString().slice(0, 7);
-    serie.push({
-      mes: chave,
-      receitas: soma(`SELECT SUM(valor) v FROM lancamentos WHERE tipo='receita' AND status='pago' AND par_id IS NULL AND substr(${dataRef},1,7)=?`, chave),
-      despesas: soma(`SELECT SUM(valor) v FROM lancamentos WHERE tipo='despesa' AND status='pago' AND par_id IS NULL AND substr(${dataRef},1,7)=?`, chave),
-    });
-  }
-
-  const categorias = db.prepare(`SELECT COALESCE(NULLIF(categoria,''),'Sem categoria') categoria, SUM(valor) v FROM lancamentos
-    WHERE tipo='despesa' AND status='pago' AND par_id IS NULL AND substr(${dataRef},1,7)=? GROUP BY 1 ORDER BY v DESC LIMIT 6`).all(m);
-
-  const proximos = [];
-  for (const l of db.prepare(`SELECT t.*, c.nome cliente_nome, k.nome cartao_nome FROM lancamentos t LEFT JOIN clientes c ON c.id=t.cliente_id LEFT JOIN cartoes k ON k.id=t.cartao_id
-    WHERE t.status='pendente' AND (t.par_id IS NULL OR t.tipo='despesa') ORDER BY t.vencimento ASC, t.id LIMIT 400`).all()) {
-    const f = l.cartao_id && proximos.find((x) => x.cartao_id === l.cartao_id && x.vencimento === l.vencimento);
-    if (f) f.valor += l.valor; else proximos.push(l.cartao_id ? { ...l, fatura: true, descricao: `Fatura ${l.cartao_nome}`, cliente_nome: '' } : l);
-  }
+  const fin = financas.inicio(m);
+  const vencidos = db.prepare("SELECT COUNT(*) n, SUM(valor) v FROM lancamentos WHERE tipo='receita' AND status='pendente' AND par_id IS NULL AND vencimento < ?").get(hoje());
 
   const prop = db.prepare(`SELECT
       SUM(status='enviada') enviadas, SUM(CASE WHEN status='enviada' THEN total ELSE 0 END) valor_enviadas,
@@ -292,9 +254,7 @@ function resumo(mes) {
   const clientes = db.prepare('SELECT COUNT(*) n FROM clientes').get().n;
 
   return {
-    mes: m, hoje: hoje(), receitasMes, despesasMes, previstoReceitaMes, previstoDespesaMes,
-    aReceber, aPagar, saldo: saldos.tudo, saldos, vencidos: { n: vencidos.n || 0, v: vencidos.v || 0 },
-    serie, categorias, proximos: proximos.slice(0, 8),
+    mes: m, hoje: hoje(), ...fin, vencidos: { n: vencidos.n || 0, v: vencidos.v || 0 },
     propostas: { enviadas: prop.enviadas || 0, valorEnviadas: prop.valor_enviadas || 0, aprovadas: prop.aprovadas || 0, recusadas: prop.recusadas || 0, total: prop.total || 0 },
     contratosAtivos: { n: contratosAtivos.n || 0, v: contratosAtivos.v || 0 },
     projetosStatus, clientes,
@@ -405,7 +365,7 @@ async function api(req, res, url) {
     return json(res, 200, atualizar(nome, id, await lerCorpo(req)));
   }
   if (metodo === 'DELETE' && id) {
-    if (nome === 'lancamentos') financas.apagar(id); else db.prepare(`DELETE FROM ${nome} WHERE id = ?`).run(id);
+    if (nome === 'lancamentos') financas.apagar(id, url.searchParams.get('todas') === '1'); else db.prepare(`DELETE FROM ${nome} WHERE id = ?`).run(id);
     return json(res, 200, { ok: true });
   }
   return erro(res, 405, 'Método não permitido.');

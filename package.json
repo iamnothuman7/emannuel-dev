@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "test": "node --test testes/financas.test.js",
     "acesso": "node scripts/criar-acesso.js"
   }
 }
