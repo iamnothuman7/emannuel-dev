@@ -162,14 +162,17 @@ const Financas = (() => {
         ${segmento('esfera', [['pessoal', 'Pessoal'], ['trabalho', 'Trabalho']], v.esfera, 'De quem é')}
         ${campo('Descrição', `<input name="descricao" required maxlength="200" autocomplete="off" value="${esc(v.descricao || '')}">`)}
         <div>${campo('Categoria', `<input name="categoria" maxlength="80" autocomplete="off" value="${esc(v.categoria || '')}">`)}<div class="fin-cats" role="group" aria-label="Categorias"></div></div>
-        <div class="linha-campos">${campo('Todo dia', `<input type="number" inputmode="numeric" name="dia" min="1" max="31" required value="${esc(v.dia)}">`)}${campo('Forma de pagamento', `<select name="forma">${opFormas(v)}</select>`)}</div>
+        ${segmento('regra', [['', 'Dia fixo'], ['util', 'Dia útil']], v.regra || '', 'Como conta o dia')}
+        <div class="linha-campos">${campo('<span data-rotulo-dia>Todo dia</span>', `<input type="number" inputmode="numeric" name="dia" min="1" max="31" required value="${esc(v.dia)}">`)}${campo('Forma de pagamento', `<select name="forma">${opFormas(v)}</select>`)}</div>
+        <p class="dica" data-util hidden>Ex.: 5 para o quinto dia útil. Conta sábado e pula domingo e feriado nacional. Se cair no sábado, vale a sexta.</p>
         <div class="linha-campos">${f ? '' : campo('Começa em', `<input type="month" name="inicio" required value="${esc(v.inicio)}">`)}${campo('Termina em (se tiver fim)', `<input type="month" name="fim" value="${esc(v.fim || '')}">`)}</div>
         ${campo('Cliente', `<select name="cliente_id">${op(app.estado.clientes.map((c) => [c.id, c.nome]), v.cliente_id, 'Nenhum')}</select>`)}
         ${f ? '<p class="dica">A mudança vale para este mês, se ainda não foi pago, e para os próximos. Os meses pagos não mudam.</p>' : ''}`,
       aoAbrir: (d) => {
         // se o dia já passou, a conta começa no mês que vem (dá para mudar)
-        const ini = $('[name=inicio]', d); let mexeu = Boolean(padrao.inicio); const passou = () => { if (ini && !mexeu) { const h = hojeISO(); ini.value = Number($('[name=dia]', d).value) < Number(h.slice(8)) ? U.somarMes(h.slice(0, 7), 1) : h.slice(0, 7); } }; if (ini) ini.addEventListener('input', () => { mexeu = true; }); $('[name=dia]', d).addEventListener('input', passou);
-        const pinta = () => { const t = $('[name=tipo]:checked', d).value; $$('optgroup', d).forEach((o) => { o.hidden = o.disabled = t !== 'despesa'; }); if (t !== 'despesa' && /^cartao:/.test($('[name=forma]', d).value)) $('[name=forma]', d).value = '';
+        const ini = $('[name=inicio]', d); let mexeu = Boolean(padrao.inicio); const passou = () => { if (ini && !mexeu) { const h = hojeISO(); ini.value = Number($('[name=dia]', d).value) + ($('[name=regra]:checked', d).value ? 2 : 0) < Number(h.slice(8)) ? U.somarMes(h.slice(0, 7), 1) : h.slice(0, 7); } }; if (ini) ini.addEventListener('input', () => { mexeu = true; }); $('[name=dia]', d).addEventListener('input', passou);
+        const pinta = () => { const util = $('[name=regra]:checked', d).value === 'util'; $('[data-util]', d).hidden = !util; $('[data-rotulo-dia]', d).textContent = util ? 'Qual dia útil?' : 'Todo dia'; $('[name=dia]', d).max = util ? 15 : 31; if (ini) passou();
+          const t = $('[name=tipo]:checked', d).value; $$('optgroup', d).forEach((o) => { o.hidden = o.disabled = t !== 'despesa'; }); if (t !== 'despesa' && /^cartao:/.test($('[name=forma]', d).value)) $('[name=forma]', d).value = '';
           $('.fin-cats', d).innerHTML = listaCategorias($('[name=esfera]:checked', d).value, t).slice(0, 14).map((c) => `<button type="button" data-cat="${esc(c)}" aria-pressed="${c === $('[name=categoria]', d).value}">${esc(c)}</button>`).join(''); };
         d.querySelector('.dialogo__corpo').onchange = pinta; $('.fin-cats', d).onclick = (e) => { const b = e.target.closest('[data-cat]'); if (b) { $('[name=categoria]', d).value = b.dataset.cat; pinta(); } }; pinta();
       },
@@ -293,7 +296,7 @@ const Financas = (() => {
     const r = await api('financas/fixas'); vivo(); cartoes = r.cartoes;
     const l = r.fixas.filter((f) => est.esfera === 'tudo' || f.esfera === est.esfera); const at = l.filter((f) => f.ativa); const fora = l.filter((f) => !f.ativa);
     const soma = (t) => at.filter((f) => f.tipo === t && (!f.fim || f.fim >= hojeISO().slice(0, 7))).reduce((s, f) => s + f.valor, 0);
-    const linha = (f) => `<li class="linha ${f.ativa ? '' : 'fin-previsto'}"><span class="fin-dia"><small>dia</small>${f.dia}</span>
+    const linha = (f) => `<li class="linha ${f.ativa ? '' : 'fin-previsto'}"><span class="fin-dia"><small>${f.regra ? 'dia útil' : 'dia'}</small>${f.dia}${f.regra ? 'º' : ''}</span>
       <div class="linha__info"><strong>${esc(f.descricao)}</strong><small>${[esc(f.categoria), esc(f.cartao_id ? (cartoes.find((c) => c.id === f.cartao_id) || { nome: 'Cartão' }).nome : f.forma), esc(f.cliente_nome || ''), f.fim ? `até ${U.mesExtenso(f.fim)}` : ''].filter(Boolean).join(', ')}</small>${est.esfera === 'tudo' ? `<span class="fin-tag fin-tag--${f.esfera}">${NOMES[f.esfera]}</span>` : ''}</div>
       <b class="linha__valor ${f.tipo === 'receita' ? 'pos' : ''}">${f.tipo === 'despesa' ? '− ' : '+ '}${moeda(f.valor)}</b>
       <div class="linha__acoes">${f.ativa ? `<button class="btn-icone" data-editar="${f.id}" aria-label="Editar ${esc(f.descricao)}">${icone('pencil')}</button><button class="btn btn--fantasma btn--mini" data-parar="${f.id}">Encerrar</button>` : `<button class="btn btn--fantasma btn--mini" data-voltar="${f.id}">Reativar</button>`}</div></li>`;

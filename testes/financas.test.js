@@ -78,6 +78,15 @@ test('conta fixa no cartão, retirada e parcelas comuns', async () => {
   F.mudar(r.id, { valor: 2000, vencimento: '2026-12-30' }, {}); m = await mes('2026-12'); assert.equal(m.saldos.pessoal, 2000); assert.throws(() => F.mudar(r.id, { cartao_id: 1 }, {})); F.apagar(r.id); assert.equal((await mes('2026-12')).saldos.trabalho, 0);
   novo({ valor: 100, vencimento: '2026-12-31', status: 'pendente', pago_em: '' }, { parcelas: 3 }); assert.deepEqual(todos().slice(-3).map((x) => x.vencimento), ['2026-12-31', '2027-01-31', '2027-02-28']);
 });
+test('quinto dia útil pula domingo e feriado, e conta sábado', async () => {
+  const e = { '2026-12': '2026-12-04', '2027-01': '2027-01-07', '2027-02': '2027-02-05', '2027-03': '2027-03-05', '2027-04': '2027-04-06', '2027-05': '2027-05-07', '2027-08': '2027-08-06', '2027-09': '2027-09-06', '2027-11': '2027-11-05' };
+  for (const [m, d] of Object.entries(e)) assert.equal(F.diaUtil(m, 5), d);
+  assert.equal(F.diaUtil('2026-04', 2), '2026-04-02'); // Sexta-feira Santa em 03/04/2026
+  await rota('POST', 'fixas', { esfera: 'pessoal', tipo: 'receita', descricao: 'Salário', valor: 1000, dia: 5, regra: 'util', inicio: '2027-02' });
+  assert.equal((await mes('2027-04')).lista[0].vencimento, '2027-04-06'); assert.equal((await mes('2027-01')).lista.length, 0);
+  await rota('PUT', 'fixas/1', { esfera: 'pessoal', tipo: 'receita', descricao: 'Salário', valor: 1000, dia: 10 }); assert.equal((await mes('2027-04')).lista[0].vencimento, '2027-04-10');
+  await assert.rejects(rota('PUT', 'fixas/1', { esfera: 'pessoal', tipo: 'receita', descricao: 'Salário', valor: 1000, dia: 20, regra: 'util' }), /15/);
+});
 test('limite usado conta parcela futura, mas não mensalidade que ainda não foi cobrada', async () => {
   novo({ valor: 9000, cartao_id: 1, compra: '2026-12-10' }, { parcelas: 3 }); novo({ valor: 6000, cartao_id: 1, compra: '2027-01-14' }); const [c] = await rota('GET', 'cartoes');
   assert.equal(c.usado, 9000); assert.deepEqual(c.faturas.map((f) => f.valor), [3000, 9000, 3000]);
